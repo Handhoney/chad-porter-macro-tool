@@ -353,6 +353,23 @@
             display: flex;
         }
 
+        /* Clean / Calm Mode: Hide layout & edit clutter unless Edit Layout is toggled ON */
+        body:not(.layout-edit-mode) .var-field-actions,
+        body:not(.layout-edit-mode) .var-tag-hint,
+        body:not(.layout-edit-mode) .var-drag-dots,
+        body:not(.layout-edit-mode) .tpl-card-actions {
+            display: none !important;
+        }
+
+        body:not(.layout-edit-mode) .var-label {
+            cursor: default;
+        }
+
+        /* Show subtle hover controls on template cards even outside Edit Layout */
+        body:not(.layout-edit-mode) .template-card:hover .tpl-card-actions {
+            display: flex !important;
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
@@ -523,6 +540,13 @@
                     <span class="text-xs text-slate-400 hidden md:inline">&bull; Drag <span class="font-mono">⋮⋮</span> or use <span class="font-mono">◀ ▶</span> to reorder Tab sequence</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btnToggleLayoutEdit" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 px-2.5 py-1.5 rounded-lg transition" title="Show or hide drag handles, reorder arrows, bold, and edit buttons">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                        </svg>
+                        <span id="layoutEditLabel">Edit Layout</span>
+                    </button>
+
                     <button type="button" id="btnAddCustomVar" class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-2.5 py-1.5 rounded-lg transition">
                         + Add Field
                     </button>
@@ -1370,7 +1394,8 @@
             historySearchQuery: '',
             historyScope: 'user',
             metricsEvents: [],
-            metricsViewMode: 'team'
+            metricsViewMode: 'team',
+            expandedTemplateId: null
         };
 
         function getEmbeddedSnapshot() {
@@ -1485,10 +1510,13 @@
                 state.activeProfileId = prevProfileId;
                 state.activeRoleId = prevRoleId;
                 applyProfileToWorkspace(prevProfileId, true);
-            } else if (data.activeProfileId && state.profiles.some(p => p.id === data.activeProfileId)) {
-                applyProfileToWorkspace(data.activeProfileId, false);
-            } else if (state.profiles.length > 0) {
-                applyProfileToWorkspace(state.profiles[0].id, false);
+            } else {
+                const defaultProfile = state.profiles.find(
+                    p => String(p?.name || '').trim().toLowerCase() === 'default user'
+                ) || state.profiles[0];
+                if (defaultProfile) {
+                    applyProfileToWorkspace(defaultProfile.id, false);
+                }
             }
         }
 
@@ -1497,7 +1525,6 @@
             try {
                 syncActiveWorkspaceToProfile();
                 const payload = {
-                    activeProfileId: state.activeProfileId || null,
                     profiles: JSON.parse(JSON.stringify(state.profiles || [])),
                     templates: JSON.parse(JSON.stringify(state.templates || [])),
                     categories: Array.isArray(state.categories) ? [...state.categories] : [...DEFAULT_CATEGORIES],
@@ -2489,7 +2516,7 @@
                         <div class="var-input-group bg-white/95 border-blue-100 shadow-xs p-2 gap-1.5" draggable="true" data-var-index="${idx}">
                             <div class="var-label-row flex-wrap gap-y-1">
                                 <div class="var-label text-[11px]" title="Drag to reorder">
-                                    <span class="text-slate-400 font-mono text-xs">⋮⋮</span>
+                                    <span class="var-drag-dots text-slate-400 font-mono text-xs">⋮⋮</span>
                                     <span>${escapeHtml(v.label)}</span>
                                     <span class="var-tag-hint">{{${escapeHtml(v.token)}}}</span>
                                 </div>
@@ -2523,7 +2550,7 @@
                     <div class="var-input-group" draggable="true" data-var-index="${idx}">
                         <div class="var-label-row">
                             <label for="input_${escapeHtml(v.id)}" class="var-label" title="Drag to reorder">
-                                <span class="text-slate-400 font-mono text-xs">⋮⋮</span>
+                                <span class="var-drag-dots text-slate-400 font-mono text-xs">⋮⋮</span>
                                 <span>${escapeHtml(v.label)}</span>
                                 <span class="var-tag-hint">{{${escapeHtml(v.token)}}}</span>
                             </label>
@@ -2613,6 +2640,10 @@
             const hiddenCountLabel = document.getElementById('hiddenTemplatesCountLabel');
             if (!grid || !emptyState) return;
 
+            const activeUser = state.profiles.find(p => p.id === state.activeProfileId);
+            const activeRole = activeUser?.roles?.find(r => r.id === state.activeRoleId);
+            const isVrnRole = String(activeRole?.name || '').trim().toLowerCase() === 'virtual rn';
+
             const hiddenTemplates = state.templates.filter(t => t.hidden);
             if (hiddenBtn) {
                 if (hiddenTemplates.length > 0) {
@@ -2623,18 +2654,16 @@
                 }
             }
 
-            const query = state.searchQuery.trim().toLowerCase();
-            const isFiltered = state.activeCategory !== 'All' || query.length > 0;
-
+            const q = String(state.searchQuery || '').trim().toLowerCase();
+            const isFiltered = state.activeCategory !== 'All' || q.length > 0;
             const filtered = state.templates
                 .map((tpl, fullIndex) => ({ tpl, fullIndex }))
                 .filter(({ tpl }) => {
                     if (tpl.hidden) return false;
                     if (!templateMatchesCategory(tpl, state.activeCategory)) return false;
-
-                    if (query) {
-                        const hay = `${tpl.title} ${getTemplateCategories(tpl).join(' ')} ${tpl.body}`.toLowerCase();
-                        if (!hay.includes(query)) return false;
+                    if (q) {
+                        const hay = `${tpl.title} ${tpl.body} ${getTemplateCategories(tpl).join(' ')}`.toLowerCase();
+                        return hay.includes(q);
                     }
                     return true;
                 });
@@ -2646,64 +2675,41 @@
             }
 
             emptyState.classList.add('hidden');
-            grid.innerHTML = filtered.map(({ tpl, fullIndex }) => {
-                const isDynamicTemplate = tpl.id && String(tpl.id).startsWith('tpl_charge_nurse_main');
-                const isProtected = isProtectedTemplate(tpl.id);
-                const tplCats = getTemplateCategories(tpl);
-                const badgeCat = tplCats.length > 0 ? tplCats.join(' • ') : 'Uncategorized';
-                return `
-                    <article class="template-card bg-white rounded-xl border border-slate-200 shadow-xs hover:shadow-md hover:border-blue-300 flex flex-col justify-between overflow-hidden" draggable="${!isFiltered}" data-tpl-index="${fullIndex}">
-                        <div class="p-4 flex-1 flex flex-col">
-                            <div class="flex items-start justify-between gap-2 mb-2.5">
-                                <div class="min-w-0">
-                                    ${!isDynamicTemplate ? `<span class="inline-block text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2 py-0.5 rounded mb-1">
-                                        ${escapeHtml(badgeCat)}
-                                    </span>` : ''}
-                                    <h3 class="text-sm font-bold text-slate-900 leading-snug break-words">${escapeHtml(tpl.title)}</h3>
-                                </div>
-                                <div class="flex items-center gap-0.5 shrink-0">
-                                    ${!isFiltered ? `
-                                        <span class="tpl-drag-handle text-slate-300 hover:text-slate-500 px-1 text-xs font-mono" title="Drag card to reorder">⋮⋮</span>
-                                        <button type="button" data-move-tpl-idx="${fullIndex}" data-move-tpl-dir="-1" ${fullIndex === 0 ? 'disabled' : ''} class="p-1 text-xs text-slate-400 hover:text-blue-600 disabled:opacity-25 rounded" title="Move earlier">◀</button>
-                                        <button type="button" data-move-tpl-idx="${fullIndex}" data-move-tpl-dir="1" ${fullIndex === state.templates.length - 1 ? 'disabled' : ''} class="p-1 text-xs text-slate-400 hover:text-blue-600 disabled:opacity-25 rounded" title="Move later">▶</button>
-                                    ` : ''}
-                                    <button type="button" data-duplicate-tpl="${escapeHtml(tpl.id)}" class="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition" title="Duplicate template">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                                        </svg>
-                                    </button>
-                                    <button type="button" data-edit-tpl="${escapeHtml(tpl.id)}" class="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition" title="Edit template">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                                        </svg>
-                                    </button>
-                                    <button type="button" data-hide-tpl="${escapeHtml(tpl.id)}" class="p-1.5 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition" title="Hide this template">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268-2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
-                                        </svg>
-                                    </button>
-                                    ${!isProtected ? `<button type="button" data-delete-tpl="${escapeHtml(tpl.id)}" class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition" title="Delete template">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                                        </svg>
-                                    </button>` : ''}
-                                </div>
-                            </div>
+            grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4';
 
-                            <div data-copy-tpl="${escapeHtml(tpl.id)}" class="flex-1 bg-slate-50 hover:bg-blue-50/40 border border-slate-200/80 rounded-lg p-3 text-sm text-slate-700 leading-relaxed cursor-pointer transition select-none" title="Click to copy message">
-                                ${buildHighlightedHtml(tpl.body)}
+            grid.innerHTML = filtered.map(({ tpl, fullIndex }) => {
+                const cats = getTemplateCategories(tpl);
+                const badgeCat = cats.length > 0 ? cats.join(' • ') : 'Uncategorized';
+                const isProtected = isProtectedTemplate(tpl.id);
+                return `
+                    <div class="template-card bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition flex flex-col overflow-hidden" draggable="${!isFiltered}" data-tpl-index="${fullIndex}">
+                        <div class="px-3.5 py-2.5 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                ${!isFiltered ? `<span class="tpl-drag-handle tpl-card-actions text-slate-400 font-mono text-xs shrink-0" title="Drag to reorder">⋮⋮</span>` : ''}
+                                <h3 class="text-sm font-bold text-slate-800 truncate">${escapeHtml(tpl.title)}</h3>
+                            </div>
+                            <div class="tpl-card-actions flex items-center gap-0.5 shrink-0">
+                                ${!isFiltered ? `
+                                    <button type="button" data-move-tpl-idx="${fullIndex}" data-move-tpl-dir="-1" ${fullIndex === 0 ? 'disabled' : ''} class="p-1 text-[11px] text-slate-400 hover:text-blue-600 disabled:opacity-25 rounded" title="Move left">◀</button>
+                                    <button type="button" data-move-tpl-idx="${fullIndex}" data-move-tpl-dir="1" ${fullIndex === state.templates.length - 1 ? 'disabled' : ''} class="p-1 text-[11px] text-slate-400 hover:text-blue-600 disabled:opacity-25 rounded" title="Move right">▶</button>
+                                ` : ''}
+                                <button type="button" data-duplicate-tpl="${escapeHtml(tpl.id)}" class="p-1 text-slate-400 hover:text-blue-600 rounded" title="Duplicate template">⧉</button>
+                                <button type="button" data-edit-tpl="${escapeHtml(tpl.id)}" class="p-1 text-slate-400 hover:text-blue-600 rounded" title="Edit template">✎</button>
+                                <button type="button" data-hide-tpl="${escapeHtml(tpl.id)}" class="p-1 text-slate-400 hover:text-amber-600 rounded" title="Hide template">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268-2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+                                </button>
+                                ${!isProtected ? `<button type="button" data-delete-tpl="${escapeHtml(tpl.id)}" class="p-1 text-slate-400 hover:text-red-600 rounded" title="Delete template">✕</button>` : ''}
                             </div>
                         </div>
-
-                        <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end">
-                            <button type="button" data-copy-tpl="${escapeHtml(tpl.id)}" class="copy-action-btn w-full inline-flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white text-xs font-semibold py-2 px-3 rounded-lg shadow-xs transition">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
-                                </svg>
-                                <span>Copy Message</span>
+                        <div data-copy-tpl="${escapeHtml(tpl.id)}" class="flex-1 p-3.5 text-sm text-slate-700 leading-relaxed whitespace-pre-wrap cursor-pointer hover:bg-blue-50/20 transition" title="Click to copy message">${buildHighlightedHtml(tpl.body)}</div>
+                        <div class="px-3.5 py-2.5 bg-slate-50/60 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 truncate">${escapeHtml(badgeCat)}</span>
+                            <button type="button" data-copy-tpl="${escapeHtml(tpl.id)}" class="copy-action-btn inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-xs transition cursor-pointer shrink-0">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                                <span>Copy</span>
                             </button>
                         </div>
-                    </article>
+                    </div>
                 `;
             }).join('');
         }
@@ -2712,133 +2718,65 @@
             const listEl = document.getElementById('hiddenTemplatesList');
             const unhideAllBtn = document.getElementById('btnUnhideAllTemplates');
             if (!listEl) return;
-
-            const hiddenTemplates = state.templates.filter(t => t.hidden);
+            const hiddenTpls = state.templates.filter(t => t.hidden);
             if (unhideAllBtn) {
-                unhideAllBtn.disabled = hiddenTemplates.length === 0;
-                unhideAllBtn.classList.toggle('opacity-40', hiddenTemplates.length === 0);
-                unhideAllBtn.classList.toggle('pointer-events-none', hiddenTemplates.length === 0);
+                unhideAllBtn.disabled = hiddenTpls.length === 0;
+                unhideAllBtn.classList.toggle('opacity-40', hiddenTpls.length === 0);
+                unhideAllBtn.classList.toggle('pointer-events-none', hiddenTpls.length === 0);
             }
-
-            if (hiddenTemplates.length === 0) {
-                listEl.innerHTML = `
-                    <div class="px-4 py-6 text-center text-xs text-slate-400">
-                        No hidden templates for this role.
-                    </div>
-                `;
+            if (hiddenTpls.length === 0) {
+                listEl.innerHTML = `<div class="px-4 py-6 text-center text-xs text-slate-400">No hidden templates for this role.</div>`;
                 return;
             }
-
-            listEl.innerHTML = hiddenTemplates.map(t => {
-                const tplCats = getTemplateCategories(t);
-                const badgeCat = tplCats.length > 0 ? tplCats.join(' • ') : 'Uncategorized';
-                return `
-                    <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-50">
-                        <div class="flex flex-col min-w-0">
-                            <span class="text-sm font-semibold text-slate-800 truncate">${escapeHtml(t.title)}</span>
-                            <span class="text-[11px] text-slate-400 truncate">${escapeHtml(badgeCat)}</span>
-                        </div>
-                        <button type="button" data-unhide-tpl="${escapeHtml(t.id)}" class="text-xs font-semibold text-blue-600 hover:bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md shrink-0 transition">
-                            Show
-                        </button>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function insertTextAtCursor(textarea, text) {
-            const start = textarea.selectionStart ?? textarea.value.length;
-            const end = textarea.selectionEnd ?? textarea.value.length;
-            const before = textarea.value.slice(0, start);
-            const after = textarea.value.slice(end);
-            textarea.value = before + text + after;
-            const nextPos = start + text.length;
-            textarea.focus();
-            textarea.setSelectionRange(nextPos, nextPos);
+            listEl.innerHTML = hiddenTpls.map(t => `
+                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-50">
+                    <span class="text-sm font-semibold text-slate-800 truncate">${escapeHtml(t.title)}</span>
+                    <button type="button" data-unhide-tpl="${escapeHtml(t.id)}" class="text-xs font-semibold text-blue-600 hover:bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md shrink-0 transition">Show</button>
+                </div>
+            `).join('');
         }
 
         function renderCategoryTabs() {
-            const filterSelect = document.getElementById('categoryFilterSelect');
-            if (!filterSelect) return;
-
-            const hasUncategorized = state.templates.some(t => getTemplateCategories(t).length === 0);
-            const items = ['All', ...state.categories];
-            if (hasUncategorized && state.categories.length > 0) {
-                items.push('Uncategorized');
-            }
-
-            if (!items.includes(state.activeCategory)) {
+            const selectEl = document.getElementById('categoryFilterSelect');
+            if (!selectEl) return;
+            const hasUncat = state.templates.some(t => !t.hidden && getTemplateCategories(t).length === 0);
+            const cats = [...state.categories];
+            if (hasUncat && !cats.includes('Uncategorized')) cats.push('Uncategorized');
+            if (state.activeCategory !== 'All' && !cats.includes(state.activeCategory)) {
                 state.activeCategory = 'All';
             }
-
-            filterSelect.innerHTML = items.map(cat => {
-                const count = state.templates.filter(t => templateMatchesCategory(t, cat)).length;
-                const label = cat === 'All' ? `All (${count})` : `${cat} (${count})`;
-                return `<option value="${escapeHtml(cat)}" ${state.activeCategory === cat ? 'selected' : ''}>${escapeHtml(label)}</option>`;
-            }).join('');
-        }
-
-        function getDefaultMacroLibraryGroups() {
-            return [
-                { category: 'Virtual RN', templates: VIRTUAL_RN_TEMPLATES },
-                { category: 'Charge Nurse', templates: CHARGE_NURSE_TEMPLATES },
-                { category: 'PAC', templates: CHARGE_NURSE_TEMPLATES }
-            ];
-        }
-
-        function getMissingTokensForRole(templateBody) {
-            const activeTokens = new Set(state.variables.map(v => String(v.token || '').trim().toLowerCase()));
-            const missing = [];
-            const seen = new Set();
-            const regex = /\{\{\s*([^}]+?)\s*\}\}/g;
-            let match;
-            while ((match = regex.exec(String(templateBody || ''))) !== null) {
-                const tok = match[1].trim();
-                const lower = tok.toLowerCase();
-                if (!activeTokens.has(lower) && !seen.has(lower)) {
-                    seen.add(lower);
-                    missing.push(tok);
-                }
-            }
-            return missing;
+            selectEl.innerHTML = [
+                `<option value="All" ${state.activeCategory === 'All' ? 'selected' : ''}>All Categories</option>`,
+                ...cats.map(c => `<option value="${escapeHtml(c)}" ${state.activeCategory === c ? 'selected' : ''}>${escapeHtml(c)}</option>`)
+            ].join('');
         }
 
         function renderMacroLibrary(query = '') {
             const listEl = document.getElementById('macroLibraryList');
             if (!listEl) return;
             const q = String(query || '').trim().toLowerCase();
-            const groups = getDefaultMacroLibraryGroups();
-
+            const groups = [
+                { category: 'Charge Nurse', templates: CHARGE_NURSE_TEMPLATES },
+                { category: 'Virtual RN', templates: VIRTUAL_RN_TEMPLATES }
+            ];
             const sectionsHtml = groups.map(group => {
-                const matches = group.templates.filter(t => {
+                const matched = group.templates.filter(t => {
                     if (!q) return true;
-                    return `${group.category} ${t.title} ${t.body}`.toLowerCase().includes(q);
+                    return `${t.title} ${t.body} ${group.category}`.toLowerCase().includes(q);
                 });
-                if (matches.length === 0) return '';
-                const itemsHtml = matches.map((t, idx) => {
-                    const missingTokens = getMissingTokensForRole(t.body);
-                    const isCompatible = missingTokens.length === 0;
-                    const missingBadge = !isCompatible
-                        ? `<p class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5 mt-1 inline-block">Works in ${escapeHtml(group.category)} &bull; Missing: ${escapeHtml(missingTokens.slice(0, 3).join(', '))}${missingTokens.length > 3 ? ` +${missingTokens.length - 3}` : ''}</p>`
-                        : '';
-                    const actionBtn = isCompatible
-                        ? `<button type="button" data-lib-add-cat="${escapeHtml(group.category)}" data-lib-tpl-id="${escapeHtml(t.id)}" class="text-[11px] font-semibold text-emerald-700 hover:bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded transition" title="Add to current role">+ Add</button>`
-                        : `<button type="button" data-lib-switch-role="${escapeHtml(group.category)}" class="text-[11px] font-semibold text-amber-700 hover:bg-amber-50 border border-amber-300 px-2 py-0.5 rounded transition whitespace-nowrap" title="Switch to ${escapeHtml(group.category)} role to use this macro">Switch Role</button>`;
-
-                    return `
-                        <div class="px-3 py-2 hover:bg-slate-50 flex items-start justify-between gap-2">
-                            <div class="min-w-0 flex-1">
-                                <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(t.title)}</p>
-                                <p class="text-[11px] text-slate-500 line-clamp-2 leading-snug mt-0.5">${escapeHtml(t.body)}</p>
-                                ${missingBadge}
-                            </div>
-                            <div class="flex items-center gap-1 shrink-0 pt-0.5">
-                                <button type="button" data-lib-copy-cat="${escapeHtml(group.category)}" data-lib-copy-idx="${idx}" data-lib-tpl-id="${escapeHtml(t.id)}" class="text-[11px] font-semibold text-blue-600 hover:bg-blue-50 border border-blue-200 px-2 py-0.5 rounded transition" title="Copy macro to clipboard">Copy</button>
-                                ${actionBtn}
-                            </div>
+                if (matched.length === 0) return '';
+                const itemsHtml = matched.map(t => `
+                    <div class="px-3 py-2 hover:bg-slate-50 flex items-center justify-between gap-2">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(t.title)}</p>
+                            <p class="text-[10px] text-slate-500 truncate">${escapeHtml(t.body)}</p>
                         </div>
-                    `;
-                }).join('');
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" data-lib-tpl-id="${escapeHtml(t.id)}" data-lib-copy-cat="${escapeHtml(group.category)}" class="text-[10px] font-semibold text-blue-700 hover:bg-blue-50 border border-blue-200 px-2 py-1 rounded">Copy</button>
+                            <button type="button" data-lib-tpl-id="${escapeHtml(t.id)}" data-lib-add-cat="${escapeHtml(group.category)}" class="text-[10px] font-semibold text-emerald-700 hover:bg-emerald-50 border border-emerald-200 px-2 py-1 rounded">+ Add</button>
+                        </div>
+                    </div>
+                `).join('');
                 return `
                     <div>
                         <div class="px-3 py-1.5 bg-slate-100/80 text-[10px] font-bold uppercase tracking-wider text-slate-500">${escapeHtml(group.category)}</div>
@@ -3491,7 +3429,62 @@
             });
 
             const tplGrid = document.getElementById('templatesGrid');
+            tplGrid.addEventListener('mouseover', (e) => {
+                const pill = e.target.closest('[data-vrn-pill-id]');
+                if (!pill) return;
+                const tplId = pill.dataset.vrnPillId;
+                if (state.expandedTemplateId === tplId) return;
+                const tpl = state.templates.find(t => t.id === tplId);
+                if (!tpl) return;
+                state.expandedTemplateId = tplId;
+
+                tplGrid.querySelectorAll('[data-vrn-pill-id]').forEach(btn => {
+                    const isSel = btn.dataset.vrnPillId === tplId;
+                    const wrapper = btn.parentElement;
+                    if (wrapper) {
+                        wrapper.className = `inline-flex items-center rounded-xl border transition shadow-xs ${
+                            isSel
+                                ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                                : 'bg-white text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700'
+                        }`;
+                        const actionBar = wrapper.querySelector('.tpl-card-actions');
+                        if (actionBar) {
+                            actionBar.className = `tpl-card-actions flex items-center gap-0.5 pr-1.5 pl-0.5 border-l ${isSel ? 'border-blue-400/50' : 'border-slate-200'}`;
+                            actionBar.querySelectorAll('button').forEach(b => {
+                                b.classList.toggle('text-blue-100', isSel);
+                                b.classList.toggle('hover:text-white', isSel);
+                                b.classList.toggle('text-slate-400', !isSel);
+                                b.classList.toggle('hover:text-blue-600', !isSel);
+                            });
+                        }
+                    }
+                });
+
+                const titleEl = document.getElementById('vrnPreviewTitle');
+                const catEl = document.getElementById('vrnPreviewCat');
+                const bodyEl = document.getElementById('vrnPreviewBody');
+                const copyBtn = document.getElementById('vrnPreviewCopyBtn');
+                if (titleEl) titleEl.textContent = tpl.title;
+                if (catEl) {
+                    const cats = getTemplateCategories(tpl);
+                    catEl.textContent = cats.length > 0 ? cats.join(' • ') : 'Uncategorized';
+                }
+                if (bodyEl) {
+                    bodyEl.dataset.copyTpl = tpl.id;
+                    bodyEl.innerHTML = buildHighlightedHtml(tpl.body);
+                }
+                if (copyBtn) copyBtn.dataset.copyTpl = tpl.id;
+            });
+
             tplGrid.addEventListener('click', (e) => {
+                const toggleExpandTrigger = e.target.closest('[data-toggle-expand-tpl]');
+                if (toggleExpandTrigger) {
+                    const tplId = toggleExpandTrigger.dataset.toggleExpandTpl;
+                    state.expandedTemplateId = state.expandedTemplateId === tplId ? null : tplId;
+                    renderTemplates();
+                    return;
+                }
+
                 const copyTrigger = e.target.closest('[data-copy-tpl]');
                 if (copyTrigger) {
                     const tplId = copyTrigger.dataset.copyTpl;
@@ -3769,6 +3762,18 @@
 
             document.getElementById('btnOpenNewTemplate').addEventListener('click', () => openTemplateModal(null));
             document.getElementById('btnEmptyCreate').addEventListener('click', () => openTemplateModal(null));
+
+            document.getElementById('btnToggleLayoutEdit')?.addEventListener('click', () => {
+                const isEditing = document.body.classList.toggle('layout-edit-mode');
+                const btn = document.getElementById('btnToggleLayoutEdit');
+                const lbl = document.getElementById('layoutEditLabel');
+                if (lbl) lbl.textContent = isEditing ? 'Done Editing' : 'Edit Layout';
+                if (btn) {
+                    btn.className = isEditing
+                        ? 'inline-flex items-center gap-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-700 px-2.5 py-1.5 rounded-lg shadow-xs transition'
+                        : 'inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 px-2.5 py-1.5 rounded-lg transition';
+                }
+            });
 
             document.getElementById('btnAddCustomVar').addEventListener('click', () => {
                 document.getElementById('customVarForm').reset();
