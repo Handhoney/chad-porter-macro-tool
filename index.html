@@ -492,17 +492,17 @@
                             </svg>
                             <span>Admin Metrics &amp; Export</span>
                         </button>
-                        <button type="button" id="btnHeaderQuickSaveHtml" class="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 transition text-left" title="Download an updated self-contained HTML file with all your templates and users saved inside">
+                        <button type="button" id="btnHeaderQuickSaveHtml" class="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 transition text-left" title="Download an updated self-contained HTML file (Admin only)">
                             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                             </svg>
-                            <span>Save HTML File</span>
+                            <span>Save HTML File (Admin)</span>
                         </button>
-                        <button type="button" id="btnOpenDataModal" class="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition text-left" title="Export, Import, or Save Templates">
+                        <button type="button" id="btnOpenDataModal" class="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition text-left" title="Export, Import, or Save Templates (Admin only)">
                             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0 2.21 3.582-4 8-4s8 1.79 8 4"/>
                             </svg>
-                            <span>Backup / Restore</span>
+                            <span>Backup / Restore (Admin)</span>
                         </button>
                     </div>
                 </div>
@@ -4349,10 +4349,18 @@
 
             document.getElementById('btnOpenDataModal')?.addEventListener('click', () => {
                 moreMenu?.classList.add('hidden');
+                if (!isAdminUnlocked) {
+                    pendingAdminAction = () => {
+                        openModal('dataModal');
+                    };
+                    document.getElementById('adminUnlockInput').value = '';
+                    document.getElementById('adminUnlockError').classList.add('hidden');
+                    openModal('adminUnlockModal');
+                    setTimeout(() => document.getElementById('adminUnlockInput').focus(), 50);
+                    return;
+                }
                 openModal('dataModal');
             });
-
-            document.getElementById('btnOpenDataModal')?.addEventListener('click', () => openModal('dataModal'));
 
             function buildExportSnapshot() {
                 syncActiveWorkspaceToProfile();
@@ -4412,10 +4420,40 @@
 
             document.getElementById('btnHeaderQuickSaveHtml')?.addEventListener('click', () => {
                 moreMenu?.classList.add('hidden');
+                if (!isAdminUnlocked) {
+                    pendingAdminAction = () => {
+                        downloadPortableHtml();
+                    };
+                    document.getElementById('adminUnlockInput').value = '';
+                    document.getElementById('adminUnlockError').classList.add('hidden');
+                    openModal('adminUnlockModal');
+                    setTimeout(() => document.getElementById('adminUnlockInput').focus(), 50);
+                    return;
+                }
                 downloadPortableHtml();
             });
-            document.getElementById('btnDownloadPortableHtml')?.addEventListener('click', downloadPortableHtml);
-            document.getElementById('btnExportJson')?.addEventListener('click', exportJsonBackup);
+            document.getElementById('btnDownloadPortableHtml')?.addEventListener('click', () => {
+                if (!isAdminUnlocked) {
+                    pendingAdminAction = () => downloadPortableHtml();
+                    document.getElementById('adminUnlockInput').value = '';
+                    document.getElementById('adminUnlockError').classList.add('hidden');
+                    openModal('adminUnlockModal');
+                    setTimeout(() => document.getElementById('adminUnlockInput').focus(), 50);
+                    return;
+                }
+                downloadPortableHtml();
+            });
+            document.getElementById('btnExportJson')?.addEventListener('click', () => {
+                if (!isAdminUnlocked) {
+                    pendingAdminAction = () => exportJsonBackup();
+                    document.getElementById('adminUnlockInput').value = '';
+                    document.getElementById('adminUnlockError').classList.add('hidden');
+                    openModal('adminUnlockModal');
+                    setTimeout(() => document.getElementById('adminUnlockInput').focus(), 50);
+                    return;
+                }
+                exportJsonBackup();
+            });
 
             document.getElementById('importJsonInput')?.addEventListener('change', (e) => {
                 const file = e.target.files?.[0];
