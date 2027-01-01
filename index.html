@@ -983,8 +983,9 @@
            Starter Data & Profile Factory
            ========================================================================== */
         const CHARGE_NURSE_DEFAULT_REASON_BUTTONS = [
-            'STAT',
             'URGENT',
+            'STAT',
+            'STROKE ALERT',
             'Routine',
             'ADS',
             'Communication',
@@ -998,9 +999,8 @@
             'Communication Request'
         ];
 
-        const PRIORITY_REASON_BUTTONS = ['STAT', 'URGENT', 'Routine', 'ADS', 'Communication'];
-        const RED_BOLD_REASON_BUTTONS = new Set(['STAT', 'URGENT']);
-
+        const PRIORITY_REASON_BUTTONS = ['URGENT', 'STAT', 'STROKE ALERT', 'Routine', 'ADS', 'Communication'];
+        const RED_BOLD_REASON_BUTTONS = new Set(['URGENT', 'STAT', 'STROKE ALERT']);
         const CHARGE_NURSE_VARIABLES = [
             { id: 'facility', label: 'Facility', token: 'Facility', placeholder: 'e.g., Main Hospital', bold: true },
             { id: 'room_num', label: 'Room #', token: 'Room #', placeholder: 'e.g., 402B', bold: false },
@@ -1253,16 +1253,17 @@
         let hasLoadedInitialCloud = false;
 
         const INITIAL_DEFAULT_PROFILE = createDefaultUserWorkspace('Default User');
-        const INITIAL_CHAD_PROFILE = { ...createDefaultUserWorkspace('Chad Porter'), password: '1234' };
-        const INITIAL_GARRETT_PROFILE = { ...createDefaultUserWorkspace('Garrett DeMartinis'), password: '1234' };
-        const INITIAL_CORINA_PROFILE = { ...createDefaultUserWorkspace('Corina Chirazi'), password: '1234' };
-        const INITIAL_SEAN_PROFILE = { ...createDefaultUserWorkspace('Sean Perry'), password: '1234' };
-        const INITIAL_TERESA_PROFILE = { ...createDefaultUserWorkspace('Teresa Hexter'), password: '1234' };
-        const INITIAL_JOSLYN_PROFILE = { ...createDefaultUserWorkspace('Joslyn Powell'), password: '1234' };
-        const INITIAL_GINA_PROFILE = { ...createDefaultUserWorkspace('Gina Cotton'), password: '1234' };
+        const INITIAL_CHAD_PROFILE = createDefaultUserWorkspace('Chad Porter');
+        const INITIAL_GARRETT_PROFILE = createDefaultUserWorkspace('Garrett DeMartinis');
+        const INITIAL_CORINA_PROFILE = createDefaultUserWorkspace('Corina Chirazi');
+        const INITIAL_SEAN_PROFILE = createDefaultUserWorkspace('Sean Perry');
+        const INITIAL_TERESA_PROFILE = createDefaultUserWorkspace('Teresa Hexter');
+        const INITIAL_JOSLYN_PROFILE = createDefaultUserWorkspace('Joslyn Powell');
+        const INITIAL_GINA_PROFILE = createDefaultUserWorkspace('Gina Cotton');
+        const INITIAL_TAYLORE_PROFILE = createDefaultUserWorkspace('Taylore Batchelor');
 
         let state = {
-            profiles: [INITIAL_DEFAULT_PROFILE, INITIAL_CHAD_PROFILE, INITIAL_GARRETT_PROFILE, INITIAL_CORINA_PROFILE, INITIAL_SEAN_PROFILE, INITIAL_TERESA_PROFILE, INITIAL_JOSLYN_PROFILE, INITIAL_GINA_PROFILE],
+            profiles: [INITIAL_DEFAULT_PROFILE, INITIAL_CHAD_PROFILE, INITIAL_GARRETT_PROFILE, INITIAL_CORINA_PROFILE, INITIAL_SEAN_PROFILE, INITIAL_TERESA_PROFILE, INITIAL_JOSLYN_PROFILE, INITIAL_GINA_PROFILE, INITIAL_TAYLORE_PROFILE],
             activeProfileId: INITIAL_DEFAULT_PROFILE.id,
             activeRoleId: INITIAL_DEFAULT_PROFILE.activeRoleId,
             templates: INITIAL_DEFAULT_PROFILE.templates,
@@ -1339,13 +1340,14 @@
         function ensureDefaultProfiles() {
             const required = [
                 { name: 'Default User', password: null },
-                { name: 'Chad Porter', password: '1234' },
-                { name: 'Garrett DeMartinis', password: '1234' },
-                { name: 'Corina Chirazi', password: '1234' },
-                { name: 'Sean Perry', password: '1234' },
-                { name: 'Teresa Hexter', password: '1234' },
-                { name: 'Joslyn Powell', password: '1234' },
-                { name: 'Gina Cotton', password: '1234' }
+                { name: 'Chad Porter', password: null },
+                { name: 'Garrett DeMartinis', password: null },
+                { name: 'Corina Chirazi', password: null },
+                { name: 'Sean Perry', password: null },
+                { name: 'Teresa Hexter', password: null },
+                { name: 'Joslyn Powell', password: null },
+                { name: 'Gina Cotton', password: null },
+                { name: 'Taylore Batchelor', password: null }
             ];
             required.forEach(req => {
                 const existing = state.profiles.find(
@@ -1355,6 +1357,8 @@
                     const profile = createDefaultUserWorkspace(req.name);
                     if (req.password) profile.password = req.password;
                     state.profiles.push(profile);
+                } else if (existing.password === '1234') {
+                    delete existing.password;
                 } else if (req.password && !String(existing.password || '').trim()) {
                     existing.password = req.password;
                 }
@@ -3644,6 +3648,29 @@
                     return;
                 }
 
+                const setPwBtn = e.target.closest('[data-set-password-profile]');
+                if (setPwBtn) {
+                    const pId = setPwBtn.dataset.setPasswordProfile;
+                    const target = state.profiles.find(p => p.id === pId);
+                    if (!target) return;
+                    const isDefaultProfile = String(target.name || '').trim().toLowerCase() === 'default user';
+                    if (isDefaultProfile) return;
+                    if (pId !== state.activeProfileId && !isAdminUnlocked) {
+                        showToast('Switch to this profile or unlock Admin to change its password');
+                        return;
+                    }
+                    document.getElementById('setPwTargetProfileId').value = target.id;
+                    document.getElementById('setProfilePasswordTitle').textContent = `Password: ${target.name}`;
+                    document.getElementById('setPwNewInput').value = '';
+                    const removeBtn = document.getElementById('btnRemoveProfilePassword');
+                    if (removeBtn) {
+                        removeBtn.classList.toggle('hidden', !target.password);
+                    }
+                    openModal('setProfilePasswordModal');
+                    setTimeout(() => document.getElementById('setPwNewInput')?.focus(), 50);
+                    return;
+                }
+
                 const startRenBtn = e.target.closest('[data-start-rename-profile]');
                 if (startRenBtn) {
                     state.renamingProfileId = startRenBtn.dataset.startRenameProfile;
@@ -3693,6 +3720,45 @@
                         showToast(`Removed profile "${target.name}"`);
                     });
                 }
+            });
+
+            document.getElementById('setProfilePasswordForm')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const targetId = document.getElementById('setPwTargetProfileId').value;
+                const newPw = document.getElementById('setPwNewInput').value;
+                const target = state.profiles.find(p => p.id === targetId);
+                if (!target) return;
+                if (targetId !== state.activeProfileId && !isAdminUnlocked) {
+                    showToast('Not authorized to change this password');
+                    return;
+                }
+                if (newPw) {
+                    target.password = newPw;
+                    showToast(`Password updated for "${target.name}"`);
+                } else {
+                    delete target.password;
+                    showToast(`Password removed for "${target.name}"`);
+                }
+                saveAllState();
+                renderUserSwitcher();
+                renderProfilesManager();
+                closeModal('setProfilePasswordModal');
+            });
+
+            document.getElementById('btnRemoveProfilePassword')?.addEventListener('click', () => {
+                const targetId = document.getElementById('setPwTargetProfileId').value;
+                const target = state.profiles.find(p => p.id === targetId);
+                if (!target) return;
+                if (targetId !== state.activeProfileId && !isAdminUnlocked) {
+                    showToast('Not authorized to remove this password');
+                    return;
+                }
+                delete target.password;
+                saveAllState();
+                renderUserSwitcher();
+                renderProfilesManager();
+                closeModal('setProfilePasswordModal');
+                showToast(`Password removed for "${target.name}"`);
             });
 
             document.getElementById('btnManageRoles')?.addEventListener('click', () => {
@@ -4024,13 +4090,14 @@
                     () => {
                         state.profiles = [
                             createDefaultUserWorkspace('Default User'),
-                            { ...createDefaultUserWorkspace('Chad Porter'), password: '1234' },
-                            { ...createDefaultUserWorkspace('Garrett DeMartinis'), password: '1234' },
-                            { ...createDefaultUserWorkspace('Corina Chirazi'), password: '1234' },
-                            { ...createDefaultUserWorkspace('Sean Perry'), password: '1234' },
-                            { ...createDefaultUserWorkspace('Teresa Hexter'), password: '1234' },
-                            { ...createDefaultUserWorkspace('Joslyn Powell'), password: '1234' },
-                            { ...createDefaultUserWorkspace('Gina Cotton'), password: '1234' }
+                            createDefaultUserWorkspace('Chad Porter'),
+                            createDefaultUserWorkspace('Garrett DeMartinis'),
+                            createDefaultUserWorkspace('Corina Chirazi'),
+                            createDefaultUserWorkspace('Sean Perry'),
+                            createDefaultUserWorkspace('Teresa Hexter'),
+                            createDefaultUserWorkspace('Joslyn Powell'),
+                            createDefaultUserWorkspace('Gina Cotton'),
+                            createDefaultUserWorkspace('Taylore Batchelor')
                         ];
                         state.activeProfileId = state.profiles[0].id;
                         state.values = {};
