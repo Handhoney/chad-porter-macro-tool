@@ -1750,6 +1750,25 @@
                 misc: getValByKeys(['misc'])
             };
 
+            const todayStr = new Date(evt.ts).toISOString().slice(0, 10);
+            const existingIdx = state.metricsEvents.findIndex(item => {
+                if (!item || !item.ts) return false;
+                const itemDay = new Date(item.ts).toISOString().slice(0, 10);
+                return (
+                    itemDay === todayStr &&
+                    item.user === evt.user &&
+                    item.role === evt.role &&
+                    item.template === evt.template &&
+                    (item.room || '') === (evt.room || '') &&
+                    (item.facility || '') === (evt.facility || '') &&
+                    (item.patientInitials || '') === (evt.patientInitials || '') &&
+                    (item.mrnLast4 || '') === (evt.mrnLast4 || '')
+                );
+            });
+
+            if (existingIdx >= 0) {
+                state.metricsEvents.splice(existingIdx, 1);
+            }
             state.metricsEvents.unshift(evt);
             if (state.metricsEvents.length > 5000) {
                 state.metricsEvents = state.metricsEvents.slice(0, 5000);
@@ -2815,7 +2834,6 @@
 
             emptyState.classList.add('hidden');
             grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4';
-
             grid.innerHTML = filtered.map(({ tpl, fullIndex }) => {
                 const cats = getTemplateCategories(tpl);
                 const badgeCat = cats.length > 0 ? cats.join(' • ') : 'Uncategorized';
@@ -2840,7 +2858,7 @@
                                 ${!isProtected ? `<button type="button" data-delete-tpl="${escapeHtml(tpl.id)}" class="p-1 text-slate-400 hover:text-red-600 rounded" title="Delete template">✕</button>` : ''}
                             </div>
                         </div>
-                        <div data-copy-tpl="${escapeHtml(tpl.id)}" class="flex-1 p-3.5 text-sm text-slate-700 leading-relaxed whitespace-pre-wrap cursor-pointer hover:bg-blue-50/20 transition" title="Click to copy message">${buildHighlightedHtml(tpl.body)}</div>
+                        <div data-copy-tpl="${escapeHtml(tpl.id)}" class="tpl-preview-body flex-1 p-3.5 text-sm text-slate-700 leading-relaxed whitespace-pre-wrap cursor-pointer hover:bg-blue-50/20 transition" title="Click to copy message">${buildHighlightedHtml(tpl.body)}</div>
                         <div class="px-3.5 py-2.5 bg-slate-50/60 border-t border-slate-100 flex items-center justify-between gap-2">
                             <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 truncate">${escapeHtml(badgeCat)}</span>
                             <button type="button" data-copy-tpl="${escapeHtml(tpl.id)}" class="copy-action-btn inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-xs transition cursor-pointer shrink-0">
@@ -3761,15 +3779,23 @@
                 openModal('metricsModal');
             });
 
-            // Clinical Resources Modal Event (Wound Care Resource)
-            document.getElementById('btnOpenResources')?.addEventListener('click', () => {
-                const searchInput = document.getElementById('woundCareSearchInput');
-                if (searchInput) {
-                    searchInput.value = '';
-                    document.querySelectorAll('#woundCareTableBody tr').forEach(tr => tr.classList.remove('hidden'));
+            // Admin Metrics & Export Modal Event
+            document.getElementById('btnOpenMetricsModal')?.addEventListener('click', () => {
+                document.getElementById('moreToolsMenu')?.classList.add('hidden');
+                const openTeamMetrics = () => {
+                    state.metricsViewMode = 'team';
+                    renderMetricsDashboard();
+                    openModal('metricsModal');
+                };
+                if (!isAdminUnlocked) {
+                    pendingAdminAction = openTeamMetrics;
+                    document.getElementById('adminUnlockInput').value = '';
+                    document.getElementById('adminUnlockError').classList.add('hidden');
+                    openModal('adminUnlockModal');
+                    setTimeout(() => document.getElementById('adminUnlockInput').focus(), 50);
+                    return;
                 }
-                openModal('resourcesModal');
-                setTimeout(() => searchInput?.focus(), 50);
+                openTeamMetrics();
             });
 
             document.getElementById('woundCareSearchInput')?.addEventListener('input', (e) => {
