@@ -3373,6 +3373,26 @@
             }
         }
 
+        function openConfirmModal(message, onConfirm, requiredKeyword = null) {
+            state.pendingConfirmCallback = onConfirm;
+            state.pendingConfirmKeyword = requiredKeyword || null;
+            const msgEl = document.getElementById('confirmModalMessage');
+            if (msgEl) msgEl.textContent = message;
+            const kwWrap = document.getElementById('confirmKeywordWrapper');
+            const kwInput = document.getElementById('confirmKeywordInput');
+            const proceedBtn = document.getElementById('btnConfirmProceed');
+            if (kwInput) kwInput.value = '';
+            if (requiredKeyword) {
+                kwWrap?.classList.remove('hidden');
+                if (proceedBtn) proceedBtn.disabled = true;
+                setTimeout(() => kwInput?.focus(), 50);
+            } else {
+                kwWrap?.classList.add('hidden');
+                if (proceedBtn) proceedBtn.disabled = false;
+            }
+            openModal('confirmModal');
+        }
+
         function closeConfirmModal() {
             state.pendingConfirmCallback = null;
             state.pendingConfirmKeyword = null;
