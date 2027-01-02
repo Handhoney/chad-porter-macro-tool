@@ -429,33 +429,36 @@
                     </button>
                 </div>
 
-                <button type="button" id="btnOpenNewTemplate" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg shadow-sm transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-                    </svg>
-                    New Template
-                </button>
-                <!-- Searchable Macro Library Pulldown -->
-                <div class="relative" id="macroLibraryWrapper">
-                    <button type="button" id="btnMacroLibrary" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg border border-slate-700 shadow-sm transition" title="Browse and add default macros by category">
-                        <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                <!-- Stacked New Template & Macro Library -->
+                <div class="flex flex-col gap-1">
+                    <button type="button" id="btnOpenNewTemplate" class="inline-flex items-center justify-center gap-1 bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold px-2.5 py-1 rounded-md shadow-sm transition whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
                         </svg>
-                        <span class="hidden sm:inline">Macro Library</span>
-                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                        </svg>
+                        New Template
                     </button>
-                    <div id="macroLibraryMenu" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 z-50 overflow-hidden">
-                        <div class="p-2.5 bg-slate-50 border-b border-slate-200 space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Default Macro Library</span>
-                                <button type="button" id="btnManageCategories" class="text-[11px] font-semibold text-blue-600 hover:underline">Manage Categories</button>
+                    <!-- Searchable Macro Library Pulldown -->
+                    <div class="relative" id="macroLibraryWrapper">
+                        <button type="button" id="btnMacroLibrary" class="w-full inline-flex items-center justify-center gap-1 bg-slate-800 hover:bg-slate-700 text-slate-100 text-[11px] font-semibold px-2.5 py-1 rounded-md border border-slate-700 shadow-sm transition whitespace-nowrap" title="Browse and add default macros by category">
+                            <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                            <span class="hidden sm:inline">Macro Library</span>
+                            <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div id="macroLibraryMenu" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 z-50 overflow-hidden">
+                            <div class="p-2.5 bg-slate-50 border-b border-slate-200 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Default Macro Library</span>
+                                    <button type="button" id="btnManageCategories" class="text-[11px] font-semibold text-blue-600 hover:underline">Manage Categories</button>
+                                </div>
+                                <input type="text" id="macroLibrarySearch" placeholder="Search default macros..." autocomplete="off" class="w-full text-xs bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500">
                             </div>
-                            <input type="text" id="macroLibrarySearch" placeholder="Search default macros..." autocomplete="off" class="w-full text-xs bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500">
-                        </div>
-                        <div id="macroLibraryList" class="max-h-80 overflow-y-auto divide-y divide-slate-100">
-                            <!-- Populated dynamically -->
+                            <div id="macroLibraryList" class="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                                <!-- Populated dynamically -->
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -527,6 +530,12 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0 2.21 3.582-4 8-4s8 1.79 8 4"/>
                             </svg>
                             <span>Backup / Restore (Admin)</span>
+                        </button>
+                        <button type="button" id="btnRunDiagnostics" class="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-amber-700 hover:bg-amber-50 border-t border-slate-100 transition text-left" title="Run a quick self-check of buttons, modals, and data (Admin only)">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>Run Diagnostics (Admin)</span>
                         </button>
                     </div>
                 </div>
@@ -793,7 +802,7 @@
     <!-- ======================================================================
          MODAL 5: Custom Confirmation Dialog (replaces browser confirm())
          ====================================================================== -->
-    <div id="confirmModal" class="modal-backdrop z-[60]">
+    <div id="confirmModal" class="modal-backdrop z-[90]">
         <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden">
             <div class="p-5 space-y-4">
                 <p id="confirmModalMessage" class="text-sm font-medium text-slate-800"></p>
@@ -815,301 +824,279 @@
          MODAL 6: Manage User Profiles
          ====================================================================== -->
     <div id="profilesModal" class="modal-backdrop">
-        <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50 gap-2">
-                <div class="flex items-center gap-2">
-                    <h2 class="text-base font-bold text-slate-800">Manage User Profiles</h2>
-                    <span id="adminActiveBadge" class="hidden text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-100 border border-purple-200 px-2 py-0.5 rounded-full">Admin</span>
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900 text-white gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-blue-600/90 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-base font-bold leading-tight truncate">Manage Users</h2>
+                            <span id="adminActiveBadge" class="hidden text-[10px] font-bold uppercase tracking-wider text-purple-200 bg-purple-700/80 border border-purple-500/60 px-2 py-0.5 rounded-full">Admin</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 truncate">Separate templates &amp; fields per profile</p>
+                    </div>
                 </div>
-                <div class="flex items-center gap-1.5">
-                    <button type="button" id="btnToggleAdminMode" class="text-[11px] font-semibold text-purple-700 hover:bg-purple-50 border border-purple-200 px-2.5 py-1 rounded-lg transition">Admin Unlock</button>
-                    <button type="button" data-close-modal="profilesModal" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="btnToggleAdminMode" class="text-[11px] font-bold text-purple-200 hover:text-white bg-purple-900/70 hover:bg-purple-700 border border-purple-500/60 px-2.5 py-1.5 rounded-lg transition">Admin Unlock</button>
+                    <button type="button" data-close-modal="profilesModal" class="text-slate-300 hover:text-white p-1.5 rounded-lg transition">✕</button>
                 </div>
             </div>
 
-            <div class="p-5 space-y-4">
-                <p class="text-xs text-slate-500">Each user profile keeps its own separate templates, categories, and custom variable fields.</p>
-
+            <div class="p-5 space-y-4 bg-slate-50/60">
                 <!-- Add New User Profile -->
-                <form id="addProfileForm" class="space-y-2">
+                <form id="addProfileForm" class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2.5 shadow-xs">
                     <div class="flex items-center gap-2">
-                        <input type="text" id="newProfileName" required maxlength="32" placeholder="New user name (e.g., Chad, Sarah)..." class="flex-1 text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500">
-                        <button type="submit" class="text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-2.5 rounded-lg">Add User</button>
+                        <input type="text" id="newProfileName" required maxlength="32" placeholder="New user name (e.g., Chad, Sarah)..." class="flex-1 text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:bg-white focus:border-blue-500 transition">
+                        <button type="submit" class="text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-2.5 rounded-lg shadow-xs transition shrink-0">+ Add</button>
                     </div>
-                    <input type="password" id="newProfilePassword" autocomplete="new-password" placeholder="Optional password (leave blank for none)..." class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500">
+                    <input type="password" id="newProfilePassword" autocomplete="new-password" placeholder="Optional password (leave blank for none)..." class="w-full text-xs bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:bg-white focus:border-blue-500 transition">
                     <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
                         <input type="checkbox" id="cloneCurrentProfileChk" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
-                        <span>Copy current user's templates &amp; categories as a starting point</span>
+                        <span>Copy current user's templates &amp; categories</span>
                     </label>
                 </form>
 
                 <!-- User Profiles List -->
-                <div id="profilesManagerList" class="divide-y divide-slate-100 border border-slate-200 rounded-lg max-h-64 overflow-y-auto">
-                    <!-- Populated dynamically -->
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ======================================================================
-         MODAL 10: Unlock Password-Protected Profile
-         ====================================================================== -->
-    <div id="unlockProfileModal" class="modal-backdrop z-[65]">
-        <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-                <h2 class="text-base font-bold text-slate-800">Enter Password</h2>
-                <button type="button" id="btnCloseUnlockProfile" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
-            </div>
-            <form id="unlockProfileForm" class="p-5 space-y-4">
-                <input type="hidden" id="unlockTargetProfileId">
-                <p id="unlockProfileMessage" class="text-xs text-slate-600"></p>
-                <div>
-                    <input type="password" id="unlockProfileInput" autocomplete="current-password" placeholder="Password..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500">
-                    <p id="unlockProfileError" class="hidden text-xs font-semibold text-red-600 mt-1.5">Incorrect password. Please try again.</p>
-                </div>
-                <div class="flex items-center justify-end gap-2">
-                    <button type="button" id="btnCancelUnlockProfile" class="text-xs font-semibold text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg">Cancel</button>
-                    <button type="submit" class="text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg">Unlock</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ======================================================================
-         MODAL 11: Set / Change / Remove Profile Password
-         ====================================================================== -->
-    <div id="setProfilePasswordModal" class="modal-backdrop z-[65]">
-        <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-                <h2 id="setProfilePasswordTitle" class="text-base font-bold text-slate-800">Profile Password</h2>
-                <button type="button" data-close-modal="setProfilePasswordModal" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
-            </div>
-            <form id="setProfilePasswordForm" class="p-5 space-y-3.5">
-                <input type="hidden" id="setPwTargetProfileId">
-                <p id="setPwHelperText" class="text-xs text-slate-500">Set or update your password below.</p>
-                <div id="setPwOldWrapper" class="hidden space-y-1">
-                    <label for="setPwOldInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600">Current Password</label>
-                    <input type="password" id="setPwOldInput" autocomplete="current-password" placeholder="Enter current password..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500">
-                </div>
-                <div class="space-y-1">
-                    <label for="setPwNewInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600">New Password</label>
-                    <input type="password" id="setPwNewInput" autocomplete="new-password" placeholder="Enter new password..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500">
-                </div>
-                <div class="space-y-1">
-                    <label for="setPwConfirmInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600">Confirm New Password</label>
-                    <input type="password" id="setPwConfirmInput" autocomplete="new-password" placeholder="Re-enter new password..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500">
-                </div>
-                <p id="setPwError" class="hidden text-xs font-semibold text-red-600"></p>
-                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                    <button type="button" id="btnRemoveProfilePassword" class="text-xs font-semibold text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-lg">Remove Password</button>
-                    <div class="flex items-center gap-2">
-                        <button type="button" data-close-modal="setProfilePasswordModal" class="text-xs font-semibold text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg">Cancel</button>
-                        <button type="submit" class="text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg">Save</button>
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">User Profiles</span>
+                        <span class="text-[10px] text-slate-400">Admin required to rename or remove</span>
                     </div>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ======================================================================
-         MODAL 13: Admin Unlock
-         ====================================================================== -->
-    <div id="adminUnlockModal" class="modal-backdrop z-[70]">
-        <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-                <h2 class="text-base font-bold text-slate-800">Admin Unlock</h2>
-                <button type="button" data-close-modal="adminUnlockModal" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
-            </div>
-            <form id="adminUnlockForm" class="p-5 space-y-4">
-                <p class="text-xs text-slate-600">Enter the administrator password to edit, reset passwords for, switch without password, or remove other user profiles.</p>
-                <div>
-                    <input type="password" id="adminUnlockInput" autocomplete="current-password" placeholder="Admin password..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-purple-500">
-                    <p id="adminUnlockError" class="hidden text-xs font-semibold text-red-600 mt-1.5">Incorrect admin password. Please try again.</p>
-                </div>
-                <div class="flex items-center justify-end gap-2">
-                    <button type="button" data-close-modal="adminUnlockModal" class="text-xs font-semibold text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg">Cancel</button>
-                    <button type="submit" class="text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-lg">Unlock Admin</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ======================================================================
-         MODAL 14: De-Identified Usage Metrics Dashboard (Admin)
-         ====================================================================== -->
-    <div id="metricsModal" class="modal-backdrop z-[65]">
-        <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-3xl overflow-hidden flex flex-col max-h-[88vh]">
-            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-                <div>
-                    <h2 id="metricsModalTitle" class="text-base font-bold text-slate-800">Usage Metrics (Team)</h2>
-                    <p id="metricsModalSubtitle" class="text-[11px] text-slate-500">Stores non-patient operational fields &amp; masked identifiers (Initials / Last 4 MRN).</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button type="button" id="btnExportMetricsCsv" class="text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg transition">Export CSV</button>
-                    <button type="button" id="btnExportSessionHistoryFromMetrics" class="text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg transition" title="Export full local tab history (Excel CSV)">Local History CSV</button>
-                    <button type="button" id="btnClearMetrics" class="text-xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 px-2.5 py-1.5 rounded-lg transition">Reset</button>
-                    <button type="button" data-close-modal="metricsModal" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
-                </div>
-            </div>
-
-            <div class="p-5 overflow-y-auto space-y-5">
-                <!-- Summary Cards -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-blue-600">Total Copies</p>
-                        <p id="metricTotalCopies" class="text-2xl font-extrabold text-blue-900 mt-0.5">0</p>
-                    </div>
-                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3">
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">Active Users</p>
-                        <p id="metricUniqueUsers" class="text-2xl font-extrabold text-indigo-900 mt-0.5">0</p>
-                    </div>
-                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Today</p>
-                        <p id="metricTodayCopies" class="text-2xl font-extrabold text-emerald-900 mt-0.5">0</p>
-                    </div>
-                    <div class="bg-red-50 border border-red-200 rounded-xl p-3">
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-red-600">Urgent / STAT / Stroke</p>
-                        <p id="metricHighPriority" class="text-2xl font-extrabold text-red-900 mt-0.5">0</p>
-                    </div>
-                </div>
-
-                <!-- Breakdown Tables -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="border border-slate-200 rounded-xl overflow-hidden md:col-span-2">
-                        <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">By Day</div>
-                        <div id="metricsByDay" class="divide-y divide-slate-100 max-h-40 overflow-y-auto text-xs"></div>
-                    </div>
-                    <div class="border border-slate-200 rounded-xl overflow-hidden">
-                        <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">By User</div>
-                        <div id="metricsByUser" class="divide-y divide-slate-100 max-h-48 overflow-y-auto text-xs"></div>
-                    </div>
-                    <div class="border border-slate-200 rounded-xl overflow-hidden">
-                        <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">By Role</div>
-                        <div id="metricsByRole" class="divide-y divide-slate-100 max-h-48 overflow-y-auto text-xs"></div>
-                    </div>
-                    <div class="border border-slate-200 rounded-xl overflow-hidden">
-                        <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">By Template</div>
-                        <div id="metricsByTemplate" class="divide-y divide-slate-100 max-h-48 overflow-y-auto text-xs"></div>
-                    </div>
-                    <div class="border border-slate-200 rounded-xl overflow-hidden">
-                        <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">By Reason / Priority</div>
-                        <div id="metricsByReason" class="divide-y divide-slate-100 max-h-48 overflow-y-auto text-xs"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ======================================================================
-         MODAL 7: Manage Roles (per User Profile)
-         ====================================================================== -->
-    <div id="rolesModal" class="modal-backdrop">
-        <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-                <h2 class="text-base font-bold text-slate-800">Manage Roles</h2>
-                <button type="button" data-close-modal="rolesModal" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
-            </div>
-            <div class="p-5 space-y-4">
-                <p class="text-xs text-slate-500">Each role keeps its own separate templates, categories, and variable fields for the active user.</p>
-                <form id="addRoleForm" class="space-y-2">
-                    <div class="flex items-center gap-2">
-                        <input type="text" id="newRoleName" required maxlength="32" placeholder="New role name..." class="flex-1 text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-500">
-                        <button type="submit" class="text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2.5 rounded-lg">Add Role</button>
-                    </div>
-                    <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
-                        <input type="checkbox" id="cloneCurrentRoleChk" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
-                        <span>Copy current role's templates &amp; variables</span>
-                    </label>
-                </form>
-                <div id="rolesManagerList" class="divide-y divide-slate-100 border border-slate-200 rounded-lg max-h-64 overflow-y-auto">
-                    <!-- Populated dynamically -->
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ======================================================================
-         MODAL 8: Edit Push-Button Variable Options
-         ====================================================================== -->
-    <div id="editButtonVarModal" class="modal-backdrop">
-        <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-                <h2 class="text-base font-bold text-slate-800">Edit Push Buttons</h2>
-                <button type="button" data-close-modal="editButtonVarModal" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
-            </div>
-            <div class="p-5 space-y-4">
-                <input type="hidden" id="editBtnVarId">
-                <div>
-                    <label for="editBtnVarLabel" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Field Label</label>
-                    <input type="text" id="editBtnVarLabel" maxlength="32" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Buttons</label>
-                    <div id="editBtnOptionsList" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                    <div id="profilesManagerList" class="space-y-2 max-h-72 overflow-y-auto pr-0.5">
                         <!-- Populated dynamically -->
                     </div>
                 </div>
-                <form id="addBtnOptionForm" class="flex items-center gap-2 pt-2 border-t border-slate-100">
-                    <input type="text" id="newBtnOptionText" maxlength="40" placeholder="Add new button label..." class="flex-1 text-xs border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500">
-                    <button type="submit" class="text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white px-3 py-2 rounded-lg">+ Add</button>
-                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         MODAL 7: Unlock Password-Protected Profile
+         ====================================================================== -->
+    <div id="unlockProfileModal" class="modal-backdrop z-[85]">
+        <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-sm overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-900 text-white">
+                <h2 class="text-base font-bold">Enter Profile Password</h2>
+                <button type="button" id="btnCloseUnlockProfile" class="text-slate-300 hover:text-white p-1 rounded-lg">✕</button>
+            </div>
+            <form id="unlockProfileForm" class="p-5 space-y-4">
+                <input type="hidden" id="unlockTargetProfileId">
+                <p id="unlockProfileMessage" class="text-xs font-medium text-slate-600"></p>
+                <div class="relative">
+                    <input type="password" id="unlockProfileInput" autocomplete="current-password" placeholder="Enter password..." class="w-full text-sm border border-slate-300 rounded-lg pl-3 pr-9 py-2 focus:outline-none focus:border-blue-500">
+                    <button type="button" data-toggle-pw="unlockProfileInput" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" title="Show/Hide password">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                    </button>
+                </div>
+                <p id="unlockProfileError" class="hidden text-xs font-semibold text-red-600">Incorrect password. Please try again.</p>
                 <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
-                    <button type="button" data-close-modal="editButtonVarModal" class="text-xs font-semibold text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg">Cancel</button>
-                    <button type="button" id="btnSaveButtonVarConfig" class="text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg">Save Changes</button>
+                    <button type="button" id="btnCancelUnlockProfile" class="text-xs font-semibold text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg">Cancel</button>
+                    <button type="submit" class="text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg shadow-sm">Unlock</button>
                 </div>
-            </div>
+            </form>
         </div>
     </div>
 
     <!-- ======================================================================
-         MODAL 9: Hidden Variables Manager
+         MODAL 8: Admin Unlock
          ====================================================================== -->
-    <div id="hiddenVarsModal" class="modal-backdrop">
-        <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-                <h2 class="text-base font-bold text-slate-800">Hidden Variables</h2>
-                <button type="button" data-close-modal="hiddenVarsModal" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
+    <div id="adminUnlockModal" class="modal-backdrop z-[90]">
+        <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-sm overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-900 text-white">
+                <h2 class="text-base font-bold">Admin Unlock</h2>
+                <button type="button" data-close-modal="adminUnlockModal" class="text-slate-300 hover:text-white p-1 rounded-lg">✕</button>
             </div>
-            <div class="p-5 space-y-4">
-                <p class="text-xs text-slate-500">Restore any hidden variables to show them again for this role.</p>
-                <div id="hiddenVarsList" class="divide-y divide-slate-100 border border-slate-200 rounded-lg max-h-64 overflow-y-auto">
+            <form id="adminUnlockForm" class="p-5 space-y-4">
+                <p class="text-xs font-medium text-slate-600">Enter the Admin password to continue.</p>
+                <div class="relative">
+                    <input type="password" id="adminUnlockInput" autocomplete="current-password" placeholder="Admin password..." class="w-full text-sm border border-slate-300 rounded-lg pl-3 pr-9 py-2 focus:outline-none focus:border-purple-500">
+                    <button type="button" data-toggle-pw="adminUnlockInput" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" title="Show/Hide password">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                    </button>
+                </div>
+                <p id="adminUnlockError" class="hidden text-xs font-semibold text-red-600">Incorrect Admin password. Please try again.</p>
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" data-close-modal="adminUnlockModal" class="text-xs font-semibold text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg">Cancel</button>
+                    <button type="submit" class="text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-lg shadow-sm">Unlock</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         MODAL 9: Set / Change Profile Password
+         ====================================================================== -->
+    <div id="setProfilePasswordModal" class="modal-backdrop z-[88]">
+        <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-sm overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-900 text-white">
+                <h2 id="setProfilePasswordTitle" class="text-base font-bold">Profile Password</h2>
+                <button type="button" data-close-modal="setProfilePasswordModal" class="text-slate-300 hover:text-white p-1 rounded-lg">✕</button>
+            </div>
+            <form id="setProfilePasswordForm" class="p-5 space-y-3.5">
+                <input type="hidden" id="setPwTargetProfileId">
+                <p id="setPwHelperText" class="text-xs text-slate-600"></p>
+                <div id="setPwOldWrapper" class="space-y-1">
+                    <label for="setPwOldInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Current Password</label>
+                    <div class="relative">
+                        <input type="password" id="setPwOldInput" autocomplete="current-password" placeholder="Enter current password..." class="w-full text-sm border border-slate-300 rounded-lg pl-3 pr-9 py-2 focus:outline-none focus:border-blue-500">
+                        <button type="button" data-toggle-pw="setPwOldInput" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" title="Show/Hide password">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label for="setPwNewInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">New Password</label>
+                    <div class="relative">
+                        <input type="password" id="setPwNewInput" autocomplete="new-password" placeholder="Enter new password..." class="w-full text-sm border border-slate-300 rounded-lg pl-3 pr-9 py-2 focus:outline-none focus:border-blue-500">
+                        <button type="button" data-toggle-pw="setPwNewInput" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" title="Show/Hide password">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label for="setPwConfirmInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Confirm New Password</label>
+                    <div class="relative">
+                        <input type="password" id="setPwConfirmInput" autocomplete="new-password" placeholder="Confirm new password..." class="w-full text-sm border border-slate-300 rounded-lg pl-3 pr-9 py-2 focus:outline-none focus:border-blue-500">
+                        <button type="button" data-toggle-pw="setPwConfirmInput" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" title="Show/Hide password">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <p id="setPwError" class="hidden text-xs font-semibold text-red-600"></p>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" id="btnRemoveProfilePassword" class="hidden text-xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 px-3 py-1.5 rounded-lg transition">Remove Password</button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" data-close-modal="setProfilePasswordModal" class="text-xs font-semibold text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg">Cancel</button>
+                        <button type="submit" class="text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg shadow-sm">Save Password</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         MODAL 10: Manage Roles (Per User)
+         ====================================================================== -->
+    <div id="rolesModal" class="modal-backdrop">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900 text-white gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-600/90 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 class="text-base font-bold leading-tight truncate">Manage Roles</h2>
+                        <p class="text-[11px] text-slate-300 truncate">Default roles are locked from renaming or removal</p>
+                    </div>
+                </div>
+                <button type="button" data-close-modal="rolesModal" class="text-slate-300 hover:text-white p-1.5 rounded-lg transition">✕</button>
+            </div>
+            <div class="p-5 space-y-4 bg-slate-50/60">
+                <div id="rolesManagerList" class="space-y-2 max-h-80 overflow-y-auto pr-0.5">
                     <!-- Populated dynamically -->
                 </div>
-                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-                    <button type="button" id="btnUnhideAllVars" class="text-xs font-semibold text-blue-600 hover:bg-blue-50 px-3 py-1.5 rounded-lg">Show All</button>
-                    <button type="button" data-close-modal="hiddenVarsModal" class="text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg">Done</button>
-                </div>
             </div>
         </div>
     </div>
 
     <!-- ======================================================================
-         MODAL 12: Hidden Templates Manager
+         MODAL 11: Usage Metrics Dashboard (Personal & Admin)
          ====================================================================== -->
-    <div id="hiddenTemplatesModal" class="modal-backdrop">
-        <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-                <h2 class="text-base font-bold text-slate-800">Hidden Templates</h2>
-                <button type="button" data-close-modal="hiddenTemplatesModal" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
-            </div>
-            <div class="p-5 space-y-4">
-                <p class="text-xs text-slate-500">Restore any hidden templates to show them again for this role.</p>
-                <div id="hiddenTemplatesList" class="divide-y divide-slate-100 border border-slate-200 rounded-lg max-h-64 overflow-y-auto">
-                    <!-- Populated dynamically -->
+    <div id="metricsModal" class="modal-backdrop z-[72]">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl overflow-hidden flex flex-col max-h-[88vh]">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900 text-white gap-2">
+                <div>
+                    <h2 id="metricsModalTitle" class="text-base font-bold leading-tight">Usage Metrics</h2>
+                    <p id="metricsModalSubtitle" class="text-[11px] text-slate-300">Daily copy counts and activity breakdown</p>
                 </div>
-                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-                    <button type="button" id="btnUnhideAllTemplates" class="text-xs font-semibold text-blue-600 hover:bg-blue-50 px-3 py-1.5 rounded-lg">Show All</button>
-                    <button type="button" data-close-modal="hiddenTemplatesModal" class="text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg">Done</button>
+                <button type="button" data-close-modal="metricsModal" class="text-slate-300 hover:text-white p-1.5 rounded-lg transition">✕</button>
+            </div>
+
+            <div class="p-5 overflow-y-auto flex-1 space-y-4 bg-slate-50/50">
+                <!-- Summary KPIs -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Copies</p>
+                        <p id="metricTotalCopies" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Today</p>
+                        <p id="metricTodayCopies" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Active Users</p>
+                        <p id="metricUniqueUsers" class="text-2xl font-bold text-blue-600 mt-1">0</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">High Priority</p>
+                        <p id="metricHighPriority" class="text-2xl font-bold text-red-600 mt-1">0</p>
+                    </div>
+                </div>
+
+                <!-- Breakdown Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+                        <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">By Day</div>
+                        <div id="metricsByDay" class="divide-y divide-slate-100 max-h-56 overflow-y-auto text-xs"></div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+                        <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">By User</div>
+                        <div id="metricsByUser" class="divide-y divide-slate-100 max-h-56 overflow-y-auto text-xs"></div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+                        <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">By Role</div>
+                        <div id="metricsByRole" class="divide-y divide-slate-100 max-h-56 overflow-y-auto text-xs"></div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+                        <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">By Template</div>
+                        <div id="metricsByTemplate" class="divide-y divide-slate-100 max-h-56 overflow-y-auto text-xs"></div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs md:col-span-2">
+                        <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">By Reason / Priority</div>
+                        <div id="metricsByReason" class="divide-y divide-slate-100 max-h-56 overflow-y-auto text-xs"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-5 py-3 border-t border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2">
+                <button type="button" id="btnClearMetrics" class="text-xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 px-3 py-1.5 rounded-lg transition">Clear All Metrics</button>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button type="button" id="btnExportSessionHistoryFromMetrics" class="text-xs font-semibold text-slate-700 hover:bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg transition">Export Session CSV</button>
+                    <button type="button" id="btnExportMetricsCsv" class="text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-1.5 rounded-lg shadow-xs transition">Export Metrics CSV</button>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Embedded Portable Snapshot Container -->
+    <script id="embedded-app-data" type="application/json">null</script>
+
     <!-- ======================================================================
-         MODAL 15: Quick Clinical Resources (Wound Care Resource)
+         MODAL 15: Clinical Resources (Static Wound Care Resource & Hotkeys)
          ====================================================================== -->
-    <div id="resourcesModal" class="modal-backdrop z-[65]">
-        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl overflow-hidden flex flex-col max-h-[88vh]">
+    <div id="resourcesModal" class="modal-backdrop z-[70]">
+        <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-4xl overflow-hidden flex flex-col max-h-[88vh]">
             <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-900 text-white">
                 <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-lg bg-teal-600/90 flex items-center justify-center shrink-0">
@@ -1119,171 +1106,169 @@
                     </div>
                     <div>
                         <h2 class="text-base font-bold leading-tight">Clinical Resources</h2>
-                        <p class="text-[11px] text-slate-300">Quick bedside reference guides</p>
+                        <p class="text-[11px] text-slate-300">Static reference guides &amp; keyboard shortcuts</p>
                     </div>
                 </div>
                 <button type="button" data-close-modal="resourcesModal" class="text-slate-300 hover:text-white p-1.5 rounded-lg transition">✕</button>
             </div>
 
-            <!-- Resource Tabs & Search Bar -->
-            <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2 flex-wrap">
-                    <button type="button" class="text-xs font-bold bg-teal-600 text-white px-3 py-1.5 rounded-lg shadow-xs">Wound Care Resource</button>
+            <!-- Tabs & Search Bar -->
+            <div class="px-5 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <button type="button" id="btnResourceTabWound" class="text-xs font-bold bg-teal-600 text-white px-3 py-1.5 rounded-lg shadow-xs transition">Wound Care Resource</button>
+                    <button type="button" id="btnResourceTabHotkeys" class="text-xs font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg transition">Hotkeys</button>
                 </div>
-                <div class="relative w-full sm:w-64">
-                    <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <div id="woundCareSearchWrapper" class="relative w-full sm:w-64">
+                    <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
                     </svg>
-                    <input type="text" id="woundCareSearchInput" placeholder="Filter wound bed, dressing, rule..." autocomplete="off" class="w-full text-xs bg-white border border-slate-300 rounded-lg pl-8 pr-3 py-1.5 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500">
+                    <input type="text" id="woundCareSearchInput" placeholder="Filter wound care..." autocomplete="off" class="w-full text-xs bg-white border border-slate-300 rounded-lg pl-8 pr-3 py-1.5 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500">
                 </div>
             </div>
 
-            <!-- Scrollable Resource Content -->
-            <div class="p-4 sm:p-5 overflow-y-auto flex-1 bg-slate-50/40 space-y-5">
-                <!-- Clinical Note -->
-                <div class="bg-teal-50/80 border border-teal-200 rounded-xl px-4 py-2.5 text-xs text-teal-900 leading-relaxed">
-                    <strong>Note:</strong> General clinical baselines only&mdash;follow provider orders and product instructions. Change any dressing early for strikethrough, loosening, rolled edges, or contamination, and document the trigger.
+            <!-- Scrollable Content -->
+            <div class="p-5 overflow-y-auto flex-1 space-y-4">
+                <!-- Panel 1: Wound Care Resource -->
+                <div id="resourcePanelWound" class="space-y-4">
+                    <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                        <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200">
+                            <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Dressing Selection &amp; Typical Change Frequency</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead class="bg-slate-50/70 text-slate-500 uppercase tracking-wider text-[10px] font-bold border-b border-slate-200">
+                                    <tr>
+                                        <th class="px-4 py-2.5">Wound Bed / Goal</th>
+                                        <th class="px-4 py-2.5">Primary Dressing</th>
+                                        <th class="px-4 py-2.5">Typical Change Frequency</th>
+                                        <th class="px-4 py-2.5">Key Rule / Caution</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="woundCareTableBody" class="divide-y divide-slate-200 text-slate-600 align-top">
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-4 py-3 font-bold text-slate-900">Granulating / Moist</td>
+                                        <td class="px-4 py-3 font-medium text-teal-700">Hydrogel, Foam, or Hydrocolloid</td>
+                                        <td class="px-4 py-3 space-y-1">
+                                            <div><strong class="text-slate-800">Hydrogel:</strong> Daily (every 24 hrs)</div>
+                                            <div><strong class="text-slate-800">Foam:</strong> Every 3–7 days (up to 7 if intact)</div>
+                                            <div><strong class="text-slate-800">Hydrocolloid:</strong> Every 3–7 days</div>
+                                        </td>
+                                        <td class="px-4 py-3">Maintain moist healing environment; protect periwound with barrier film (e.g., Cavilon/SurePrep).</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-4 py-3 font-bold text-slate-900">Slough / Needs Autolytic Debridement</td>
+                                        <td class="px-4 py-3 font-medium text-teal-700">Hydrogel, Honey (e.g., Medihoney), or Hydrocolloid</td>
+                                        <td class="px-4 py-3 space-y-1">
+                                            <div><strong class="text-slate-800">Hydrogel:</strong> Daily (every 24 hrs)</div>
+                                            <div><strong class="text-slate-800">Honey:</strong> Every 1–3 days (up to 7 depending on exudate)</div>
+                                            <div><strong class="text-slate-800">Hydrocolloid:</strong> Every 3–7 days</div>
+                                        </td>
+                                        <td class="px-4 py-3"><strong class="text-amber-700">Caution:</strong> Avoid on dry ischemic limbs without verified perfusion.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-4 py-3 font-bold text-slate-900">Heavy Exudate</td>
+                                        <td class="px-4 py-3 font-medium text-teal-700">Alginate, Hydrofiber, or Superabsorbent Foam</td>
+                                        <td class="px-4 py-3 space-y-1">
+                                            <div><strong class="text-slate-800">Alginate / Hydrofiber:</strong> Every 1–3 days (when saturated/gelled)</div>
+                                            <div><strong class="text-slate-800">Superabsorbent Foam:</strong> Every 2–4 days (up to 7 max)</div>
+                                        </td>
+                                        <td class="px-4 py-3">Pack loosely to dead space; avoid tight packing that causes ischemia.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-4 py-3 font-bold text-slate-900">Dry, Stable, Intact Eschar (Heel / Lower Limb)</td>
+                                        <td class="px-4 py-3 font-medium text-teal-700">Keep dry &amp; intact (paint w/ Betadine if ordered); offload</td>
+                                        <td class="px-4 py-3 space-y-1">
+                                            <div><strong class="text-slate-800">Betadine paint:</strong> Daily (every 24 hrs) or per order</div>
+                                            <div><strong class="text-slate-800">Open to air / dry gauze:</strong> Inspect daily; replace gauze if soiled</div>
+                                        </td>
+                                        <td class="px-4 py-3"><strong class="text-red-700">Do NOT debride</strong> or apply moist/occlusive dressings if perfusion is poor/unverified.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-4 py-3 font-bold text-slate-900">Enzymatic Debridement (e.g., Santyl)</td>
+                                        <td class="px-4 py-3 font-medium text-teal-700">Collagenase + moist gauze/secondary</td>
+                                        <td class="px-4 py-3">Every 24 hrs (daily), or more often if soiled</td>
+                                        <td class="px-4 py-3"><strong class="text-red-700">Do NOT pair</strong> with silver, iodine, or Dakin's (inactivates enzyme).</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-4 py-3 font-bold text-slate-900">Fragile Skin / Skin Tears</td>
+                                        <td class="px-4 py-3 font-medium text-teal-700">Silicone non-adherent contact layer + tubular mesh (Surgilast/Tubifast)</td>
+                                        <td class="px-4 py-3 space-y-1">
+                                            <div><strong class="text-slate-800">Contact layer:</strong> Every 3–7 days</div>
+                                            <div><strong class="text-slate-800">Outer wrap / tubular mesh:</strong> Inspect/change as needed for drainage or dislodgement</div>
+                                        </td>
+                                        <td class="px-4 py-3">Avoid aggressive adhesives; note arrow direction on dressing for removal.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-4 py-3 font-bold text-slate-900">Signs of Local Infection / Biofilm</td>
+                                        <td class="px-4 py-3 font-medium text-teal-700">Antimicrobial (Silver, PHMB, Iodine, Cadexomer Iodine)</td>
+                                        <td class="px-4 py-3 space-y-1">
+                                            <div><strong class="text-slate-800">Silver / PHMB:</strong> Every 1–3 days (some extended-release foams up to 7 days)</div>
+                                            <div><strong class="text-slate-800">Iodine / Cadexomer Iodine:</strong> Daily to every 3 days (change when color fades)</div>
+                                        </td>
+                                        <td class="px-4 py-3"><strong class="text-amber-700">Reassess after ~14 days;</strong> escalate to provider if systemic signs appear.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Clinical Pearls / Complicated Wounds Quick Tips -->
+                    <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-4 space-y-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-200/80 text-amber-900 text-xs font-bold">!</span>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-900">Complicated Wounds: Quick Tips &amp; Clinical Pearls</h3>
+                        </div>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-amber-950/90 leading-relaxed list-disc pl-4">
+                            <li><strong>Stable Heel Eschar:</strong> Keep dry, intact, non-fluctuant eschar dry with Betadine—do <em>not</em> add hydrogel or moist dressings.</li>
+                            <li><strong>Packing Rule:</strong> Measure depth &amp; tunneling before packing; pack loosely so you don't cause pressure necrosis. Always document how many pieces went in.</li>
+                            <li><strong>Moisture Balance:</strong> Dry wounds need moisture (Hydrogel); wet wounds need absorption (Alginate / Hydrofiber / ABD).</li>
+                            <li><strong>Periwound Protection:</strong> Apply skin barrier film (e.g., Cavilon) around heavily draining wounds to prevent maceration.</li>
+                            <li><strong>Antimicrobials:</strong> Avoid routine long-term silver/Betadine on clean, granulating beds—it can slow healthy tissue growth.</li>
+                            <li><strong>Compress with Caution:</strong> Never start lower-extremity compression wraps without confirming arterial perfusion (ABI / provider order).</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-teal-50/70 border border-teal-200 rounded-xl p-4 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-teal-900">Patient Discharge / Home Care Instructions</h3>
+                            <button type="button" id="btnCopyWoundDischarge" class="text-[11px] font-bold bg-teal-600 hover:bg-teal-500 text-white px-3 py-1 rounded-lg transition">Copy Instructions</button>
+                        </div>
+                        <p class="text-xs text-teal-900/90 leading-relaxed">
+                            Click <strong>Copy Instructions</strong> to copy standard home wound-care guidance and red-flag symptoms (fever &ge;101.5&deg;F, spreading redness, purulent drainage, worsening pain, or uncontrolled bleeding).
+                        </p>
+                    </div>
                 </div>
 
-                <!-- 1. Dressing Selection & Typical Change Frequency Table -->
-                <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-                    <div class="px-4 py-2.5 bg-slate-100/80 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-700">
-                        Dressing Selection &amp; Typical Change Frequency
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
-                            <thead>
-                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                                    <th class="px-4 py-3 w-[20%]">Wound Bed / Goal</th>
-                                    <th class="px-4 py-3 w-[23%]">Primary Dressing</th>
-                                    <th class="px-4 py-3 w-[29%]">Typical Change Frequency</th>
-                                    <th class="px-4 py-3 w-[28%]">Key Rule / Caution</th>
-                                </tr>
-                            </thead>
-                            <tbody id="woundCareTableBody" class="divide-y divide-slate-200 text-slate-700 align-top">
-                                <tr class="hover:bg-teal-50/30 transition">
-                                    <td class="px-4 py-3 font-bold text-slate-900">Granulating / Moist</td>
-                                    <td class="px-4 py-3 font-medium text-teal-800">Hydrogel, Foam, or Hydrocolloid</td>
-                                    <td class="px-4 py-3 space-y-1">
-                                        <div><span class="font-semibold text-slate-800">Hydrogel:</span> Daily (every 24 hrs)</div>
-                                        <div><span class="font-semibold text-slate-800">Foam:</span> Every 3–7 days (up to 7 if intact)</div>
-                                        <div><span class="font-semibold text-slate-800">Hydrocolloid:</span> Every 3–7 days</div>
-                                    </td>
-                                    <td class="px-4 py-3">Maintain moist healing environment; protect periwound with barrier film (e.g., Cavilon/SurePrep).</td>
-                                </tr>
-                                <tr class="hover:bg-teal-50/30 transition">
-                                    <td class="px-4 py-3 font-bold text-slate-900">Slough / Needs Autolytic Debridement</td>
-                                    <td class="px-4 py-3 font-medium text-teal-800">Hydrogel, Honey (e.g., Medihoney), or Hydrocolloid</td>
-                                    <td class="px-4 py-3 space-y-1">
-                                        <div><span class="font-semibold text-slate-800">Hydrogel:</span> Daily (every 24 hrs)</div>
-                                        <div><span class="font-semibold text-slate-800">Honey:</span> Every 1–3 days (up to 7 depending on exudate)</div>
-                                        <div><span class="font-semibold text-slate-800">Hydrocolloid:</span> Every 3–7 days</div>
-                                    </td>
-                                    <td class="px-4 py-3"><span class="font-semibold text-amber-800">Caution:</span> Avoid on dry ischemic limbs without verified perfusion.</td>
-                                </tr>
-                                <tr class="hover:bg-teal-50/30 transition">
-                                    <td class="px-4 py-3 font-bold text-slate-900">Heavy Exudate</td>
-                                    <td class="px-4 py-3 font-medium text-teal-800">Alginate, Hydrofiber, or Superabsorbent Foam</td>
-                                    <td class="px-4 py-3 space-y-1">
-                                        <div><span class="font-semibold text-slate-800">Alginate / Hydrofiber:</span> Every 1–3 days (when saturated/gelled)</div>
-                                        <div><span class="font-semibold text-slate-800">Superabsorbent Foam:</span> Every 2–4 days (up to 7 max)</div>
-                                    </td>
-                                    <td class="px-4 py-3">Pack loosely to dead space; avoid tight packing that causes ischemia.</td>
-                                </tr>
-                                <tr class="hover:bg-teal-50/30 transition">
-                                    <td class="px-4 py-3 font-bold text-slate-900">Dry, Stable, Intact Eschar (Heel / Lower Limb)</td>
-                                    <td class="px-4 py-3 font-medium text-teal-800">Keep dry &amp; intact (paint w/ Betadine if ordered); offload</td>
-                                    <td class="px-4 py-3 space-y-1">
-                                        <div><span class="font-semibold text-slate-800">Betadine paint:</span> Daily (every 24 hrs) or per order</div>
-                                        <div><span class="font-semibold text-slate-800">Open to air / dry gauze:</span> Inspect daily; replace gauze if soiled</div>
-                                    </td>
-                                    <td class="px-4 py-3"><span class="font-semibold text-red-700">Do NOT debride</span> or apply moist/occlusive dressings if perfusion is poor/unverified.</td>
-                                </tr>
-                                <tr class="hover:bg-teal-50/30 transition">
-                                    <td class="px-4 py-3 font-bold text-slate-900">Enzymatic Debridement (e.g., Santyl)</td>
-                                    <td class="px-4 py-3 font-medium text-teal-800">Collagenase + moist gauze/secondary</td>
-                                    <td class="px-4 py-3">Every 24 hrs (daily), or more often if soiled</td>
-                                    <td class="px-4 py-3"><span class="font-semibold text-red-700">Do NOT pair</span> with silver, iodine, or Dakin's (inactivates enzyme).</td>
-                                </tr>
-                                <tr class="hover:bg-teal-50/30 transition">
-                                    <td class="px-4 py-3 font-bold text-slate-900">Fragile Skin / Skin Tears</td>
-                                    <td class="px-4 py-3 font-medium text-teal-800">Silicone non-adherent contact layer + tubular mesh (Surgilast/Tubifast)</td>
-                                    <td class="px-4 py-3 space-y-1">
-                                        <div><span class="font-semibold text-slate-800">Contact layer:</span> Every 3–7 days</div>
-                                        <div><span class="font-semibold text-slate-800">Outer wrap / tubular mesh:</span> Inspect/change as needed for drainage or dislodgement</div>
-                                    </td>
-                                    <td class="px-4 py-3">Avoid aggressive adhesives; note arrow direction on dressing for removal.</td>
-                                </tr>
-                                <tr class="hover:bg-teal-50/30 transition">
-                                    <td class="px-4 py-3 font-bold text-slate-900">Signs of Local Infection / Biofilm</td>
-                                    <td class="px-4 py-3 font-medium text-teal-800">Antimicrobial (Silver, PHMB, Iodine, Cadexomer Iodine)</td>
-                                    <td class="px-4 py-3 space-y-1">
-                                        <div><span class="font-semibold text-slate-800">Silver / PHMB:</span> Every 1–3 days (some extended-release foams up to 7 days)</div>
-                                        <div><span class="font-semibold text-slate-800">Iodine / Cadexomer Iodine:</span> Daily to every 3 days (change when color fades)</div>
-                                    </td>
-                                    <td class="px-4 py-3"><span class="font-semibold text-amber-800">Reassess after ~14 days;</span> escalate to provider if systemic signs appear.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- 2. Assessment Template & Discharge Instructions Side by Side -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <!-- Complicated Wounds: Quick Clinical Tips -->
-                    <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
-                        <div class="px-4 py-2.5 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between gap-2">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Complicated Wounds: Quick Tips</span>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-full">Clinical Pearls</span>
+                <!-- Panel 2: Hotkeys -->
+                <div id="resourcePanelHotkeys" class="hidden space-y-3">
+                    <div class="border border-slate-200 rounded-xl divide-y divide-slate-100 overflow-hidden">
+                        <div class="px-4 py-3 flex items-center justify-between gap-3 bg-white">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">Copy First Visible Template</p>
+                                <p class="text-[11px] text-slate-500">Instantly copies the first template card to your clipboard</p>
+                            </div>
+                            <kbd class="text-[11px] font-mono font-bold bg-slate-100 border border-slate-300 text-slate-700 px-2.5 py-1 rounded-md shrink-0">Ctrl + Enter</kbd>
                         </div>
-                        <div class="p-4 text-xs leading-relaxed text-slate-700 space-y-2.5 flex-1">
+                        <div class="px-4 py-3 flex items-center justify-between gap-3 bg-white">
                             <div>
-                                <p class="font-bold text-slate-900">1. Vascular / Perfusion First</p>
-                                <p class="text-slate-600">Never apply moist/occlusive dressings or debride dry lower-limb/heel eschar until arterial perfusion is verified (pulses/Doppler/ABI).</p>
+                                <p class="text-xs font-bold text-slate-800">Save Draft &amp; Clear All Fields</p>
+                                <p class="text-[11px] text-slate-500">Auto-saves uncopied inputs to History before clearing and focusing the first box</p>
                             </div>
-                            <div>
-                                <p class="font-bold text-slate-900">2. Tunneling &amp; Undermining</p>
-                                <p class="text-slate-600">Measure depth in cm using a cotton-tipped applicator (clock-face). Pack loosely to eliminate dead space&mdash;count packing strips in and out.</p>
-                            </div>
-                            <div>
-                                <p class="font-bold text-slate-900">3. Non-Healing / Stalled Wounds</p>
-                                <p class="text-slate-600">If size isn&rsquo;t reducing ~20&ndash;30% over 2&ndash;4 weeks, reassess offloading, nutrition (protein/glucose), perfusion, and possible biofilm.</p>
-                            </div>
-                            <div>
-                                <p class="font-bold text-slate-900">4. Enzymatic Compatibility</p>
-                                <p class="text-slate-600">Keep collagenase (e.g., Santyl) strictly separate from silver, iodine, or Dakin&rsquo;s&mdash;heavy metals/oxidizers inactivate it.</p>
-                            </div>
-                            <div>
-                                <p class="font-bold text-slate-900">5. Periwound Protection</p>
-                                <p class="text-slate-600">Maceration widens wounds fast. Use barrier film on intact edges and step up absorbency if drainage pools under the dressing.</p>
-                            </div>
+                            <kbd class="text-[11px] font-mono font-bold bg-slate-100 border border-slate-300 text-slate-700 px-2.5 py-1 rounded-md shrink-0">Ctrl + Shift + X</kbd>
                         </div>
-                    </div>
-
-                    <!-- Patient Discharge / Home Care Instructions -->
-                    <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
-                        <div class="px-4 py-2.5 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between gap-2">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Patient Discharge / Home Care Instructions</span>
-                            <button type="button" id="btnCopyWoundDischarge" class="text-[11px] font-semibold text-teal-700 hover:bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-md transition">Copy Instructions</button>
-                        </div>
-                        <div class="p-4 text-xs leading-relaxed text-slate-700 space-y-3 flex-1">
-                            <ol class="list-decimal list-inside space-y-1.5">
-                                <li>Wash hands with soap and water for 20 seconds before and after touching your wound or dressing.</li>
-                                <li>Clean gently with mild soap and clean running water (or normal saline, as directed). Pat dry gently with a clean gauze or towel&mdash;do not rub.</li>
-                                <li>Apply your clean dressing as instructed. Keep the dressing clean, dry, and intact. Avoid soaking the wound in baths, pools, or hot tubs until cleared by your provider.</li>
-                                <li>Change your dressing on schedule (every [__] days), or sooner if it becomes wet, loose, soiled, or leaks through.</li>
-                                <li>Watch for healing: Mild pinkness and a small amount of clear or slightly pink drainage can be normal early on.</li>
-                            </ol>
-                            <div class="bg-red-50 border border-red-200 rounded-lg p-3 space-y-1.5">
-                                <p class="text-[11px] font-bold uppercase tracking-wider text-red-700">When to Call Your Provider (Red Flags)</p>
-                                <ul class="list-disc list-inside text-[11.5px] text-red-900 space-y-1">
-                                    <li>Fever of 101.5&deg;F (38.6&deg;C) or higher, or new chills.</li>
-                                    <li>Redness, warmth, or swelling that is spreading outward from the wound edges.</li>
-                                    <li>Thick yellow, green, or foul-smelling drainage.</li>
-                                    <li>Pain that suddenly worsens or does not improve with prescribed medication.</li>
-                                    <li>Wound edges opening up or bleeding that does not stop with 10 minutes of firm, steady pressure.</li>
-                                </ul>
+                        <div class="px-4 py-3 flex items-center justify-between gap-3 bg-white">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">Smart Search Focus</p>
+                                <p class="text-[11px] text-slate-500">Jumps to Wound Care filter (when open) or main Template search</p>
                             </div>
+                            <kbd class="text-[11px] font-mono font-bold bg-slate-100 border border-slate-300 text-slate-700 px-2.5 py-1 rounded-md shrink-0">Ctrl + K / /</kbd>
+                        </div>
+                        <div class="px-4 py-3 flex items-center justify-between gap-3 bg-white">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">Close Active Modal</p>
+                                <p class="text-[11px] text-slate-500">Closes whichever popup/dialog is currently open</p>
+                            </div>
+                            <kbd class="text-[11px] font-mono font-bold bg-slate-100 border border-slate-300 text-slate-700 px-2.5 py-1 rounded-md shrink-0">Esc</kbd>
                         </div>
                     </div>
                 </div>
@@ -1291,8 +1276,30 @@
         </div>
     </div>
 
-    <!-- Embedded Portable Snapshot Container -->
-    <script id="embedded-app-data" type="application/json">null</script>
+    <!-- ======================================================================
+         MODAL 16: Admin Self-Check Diagnostics
+         ====================================================================== -->
+    <div id="diagnosticsModal" class="modal-backdrop z-[75]">
+        <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden flex flex-col max-h-[82vh]">
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-900 text-white">
+                <div>
+                    <h2 class="text-base font-bold leading-tight">App Self-Check Diagnostics</h2>
+                    <p class="text-[11px] text-slate-300">Verifies buttons, modals, static resources &amp; profile integrity</p>
+                </div>
+                <button type="button" data-close-modal="diagnosticsModal" class="text-slate-300 hover:text-white p-1.5 rounded-lg transition">✕</button>
+            </div>
+            <div class="p-4 overflow-y-auto flex-1 space-y-2" id="diagnosticsResultsList">
+                <!-- Populated dynamically -->
+            </div>
+            <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+                <span id="diagnosticsSummary" class="text-xs font-bold text-slate-600"></span>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="btnRerunDiagnostics" class="text-xs font-semibold text-blue-700 hover:bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-lg transition">Re-run</button>
+                    <button type="button" data-close-modal="diagnosticsModal" class="text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white px-3.5 py-1.5 rounded-lg transition">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -1497,17 +1504,12 @@
         let hasLoadedInitialCloud = false;
 
         const INITIAL_DEFAULT_PROFILE = createDefaultUserWorkspace('Default User');
-        const INITIAL_CHAD_PROFILE = createDefaultUserWorkspace('Chad Porter');
         const INITIAL_GARRETT_PROFILE = createDefaultUserWorkspace('Garrett DeMartinis');
-        const INITIAL_CORINA_PROFILE = createDefaultUserWorkspace('Corina Chirazi');
-        const INITIAL_SEAN_PROFILE = createDefaultUserWorkspace('Sean Perry');
-        const INITIAL_TERESA_PROFILE = createDefaultUserWorkspace('Teresa Hexter');
-        const INITIAL_JOSLYN_PROFILE = createDefaultUserWorkspace('Joslyn Powell');
-        const INITIAL_GINA_PROFILE = createDefaultUserWorkspace('Gina Cotton');
-        const INITIAL_TAYLORE_PROFILE = createDefaultUserWorkspace('Taylore Batchelor');
+        const INITIAL_CHAD_PROFILE = createDefaultUserWorkspace('Chad Porter');
+        INITIAL_CHAD_PROFILE.password = '1234';
 
         let state = {
-            profiles: [INITIAL_DEFAULT_PROFILE, INITIAL_CHAD_PROFILE, INITIAL_GARRETT_PROFILE, INITIAL_CORINA_PROFILE, INITIAL_SEAN_PROFILE, INITIAL_TERESA_PROFILE, INITIAL_JOSLYN_PROFILE, INITIAL_GINA_PROFILE, INITIAL_TAYLORE_PROFILE],
+            profiles: [INITIAL_DEFAULT_PROFILE, INITIAL_GARRETT_PROFILE, INITIAL_CHAD_PROFILE],
             activeProfileId: INITIAL_DEFAULT_PROFILE.id,
             activeRoleId: INITIAL_DEFAULT_PROFILE.activeRoleId,
             templates: INITIAL_DEFAULT_PROFILE.templates,
@@ -1561,14 +1563,8 @@
         function ensureDefaultProfiles() {
             const defaultNames = [
                 'Default User',
-                'Chad Porter',
                 'Garrett DeMartinis',
-                'Corina Chirazi',
-                'Sean Perry',
-                'Teresa Hexter',
-                'Joslyn Powell',
-                'Gina Cotton',
-                'Taylore Batchelor'
+                'Chad Porter'
             ];
             if (!Array.isArray(state.profiles)) {
                 state.profiles = [];
@@ -1578,7 +1574,9 @@
                     p => String(p?.name || '').trim().toLowerCase() === name.toLowerCase()
                 );
                 if (!exists) {
-                    state.profiles.push(createDefaultUserWorkspace(name));
+                    const created = createDefaultUserWorkspace(name);
+                    if (name === 'Chad Porter') created.password = '1234';
+                    state.profiles.push(created);
                 }
             });
             state.profiles.forEach(p => {
@@ -2464,35 +2462,35 @@
 
                 if (isRenaming) {
                     return `
-                        <div class="px-3.5 py-2.5 flex items-center gap-2 bg-blue-50/60">
-                            <input type="text" id="renameProfileInput" value="${escapeHtml(p.name)}" maxlength="32" class="flex-1 text-xs font-medium bg-white border border-blue-400 rounded-md px-2.5 py-1.5 focus:outline-none">
-                            <button type="button" data-save-rename-profile="${escapeHtml(p.id)}" class="text-xs font-semibold bg-blue-600 text-white px-2.5 py-1 rounded-md hover:bg-blue-500">Save</button>
-                            <button type="button" data-cancel-rename-profile class="text-xs text-slate-600 hover:underline px-1">Cancel</button>
+                        <div class="p-3 rounded-xl flex items-center gap-2 bg-blue-50 border border-blue-300 shadow-xs">
+                            <input type="text" id="renameProfileInput" value="${escapeHtml(p.name)}" maxlength="32" class="flex-1 text-xs font-semibold bg-white border border-blue-400 rounded-lg px-2.5 py-1.5 focus:outline-none">
+                            <button type="button" data-save-rename-profile="${escapeHtml(p.id)}" class="text-xs font-bold bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-500 transition">Save</button>
+                            <button type="button" data-cancel-rename-profile class="text-xs font-semibold text-slate-600 hover:text-slate-900 px-1.5">Cancel</button>
                         </div>
                     `;
                 }
 
-                const rowBg = isDefaultProfile
-                    ? 'bg-emerald-50/80 border-l-4 border-l-emerald-500'
-                    : (isActive ? 'bg-blue-50/50' : 'hover:bg-slate-50');
-                const nameColor = isDefaultProfile ? 'text-emerald-800' : 'text-slate-800';
+                const cardStyle = isDefaultProfile
+                    ? 'bg-emerald-50/70 border-emerald-300 shadow-xs'
+                    : (isActive ? 'bg-white border-blue-400 ring-1 ring-blue-200 shadow-sm' : 'bg-white border-slate-200 hover:border-slate-300 shadow-xs');
+                const nameColor = isDefaultProfile ? 'text-emerald-900' : 'text-slate-800';
 
                 return `
-                    <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 ${rowBg}">
-                        <div class="flex flex-col min-w-0">
-                            <div class="flex items-center gap-2">
-                                <span class="text-sm font-semibold ${nameColor} truncate">${isDefaultProfile ? '★ ' : ''}${escapeHtml(p.name)}</span>
-                                ${isDefaultProfile ? '<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 border border-emerald-200 px-1.5 py-0.5 rounded-full">Default</span>' : ''}
-                                ${hasPassword ? '<span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded-full" title="Password protected">🔒</span>' : ''}
-                                ${isActive ? '<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Active</span>' : ''}
+                    <div class="p-3 rounded-xl border transition flex items-center justify-between gap-2.5 ${cardStyle}">
+                        <div class="flex flex-col min-w-0 gap-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-sm font-bold ${nameColor} truncate">${isDefaultProfile ? '★ ' : ''}${escapeHtml(p.name)}</span>
+                                ${isDefaultProfile ? '<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-full">Default</span>' : ''}
+                                ${hasPassword ? '<span class="text-[10px] font-bold text-amber-700 bg-amber-100 border border-amber-200 px-1.5 py-0.5 rounded-full" title="Password protected">🔒</span>' : ''}
+                                ${isActive ? '<span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 border border-blue-200 px-2 py-0.5 rounded-full">Active</span>' : ''}
                             </div>
                             <span class="text-[11px] text-slate-400">${roleCount} role${roleCount === 1 ? '' : 's'}</span>
                         </div>
-                        <div class="flex items-center gap-1 shrink-0">
-                            ${!isActive ? `<button type="button" data-switch-profile="${escapeHtml(p.id)}" class="text-xs font-semibold text-blue-700 hover:bg-blue-50 px-2 py-1 rounded">Switch</button>` : ''}
-                            ${!isDefaultProfile && (isActive || isAdminUnlocked) ? `<button type="button" data-set-password-profile="${escapeHtml(p.id)}" class="text-xs font-medium text-amber-700 hover:bg-amber-50 px-2 py-1 rounded">${hasPassword ? 'Password' : 'Lock'}</button>` : ''}
-                            ${!isDefaultProfile && isAdminUnlocked ? `<button type="button" data-start-rename-profile="${escapeHtml(p.id)}" class="text-xs font-medium text-blue-600 hover:bg-blue-50 px-2 py-1 rounded">Rename</button>` : ''}
-                            ${!isDefaultProfile && isAdminUnlocked ? `<button type="button" data-delete-profile="${escapeHtml(p.id)}" class="text-xs font-medium text-red-600 hover:bg-red-50 px-2 py-1 rounded">Remove</button>` : ''}
+                        <div class="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
+                            ${!isActive ? `<button type="button" data-switch-profile="${escapeHtml(p.id)}" class="text-[11px] font-bold text-white bg-blue-600 hover:bg-blue-500 px-2.5 py-1 rounded-lg shadow-xs transition">Switch</button>` : ''}
+                            ${!isDefaultProfile && (isActive || isAdminUnlocked) ? `<button type="button" data-set-password-profile="${escapeHtml(p.id)}" class="text-[11px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-lg transition">${hasPassword ? 'Password' : 'Lock'}</button>` : ''}
+                            ${!isDefaultProfile && isAdminUnlocked ? `<button type="button" data-start-rename-profile="${escapeHtml(p.id)}" class="text-[11px] font-semibold text-blue-700 hover:bg-blue-50 border border-blue-200 px-2 py-1 rounded-lg transition">Rename</button>` : ''}
+                            ${!isDefaultProfile && isAdminUnlocked ? `<button type="button" data-delete-profile="${escapeHtml(p.id)}" class="text-[11px] font-semibold text-red-600 hover:bg-red-50 border border-red-200 px-2 py-1 rounded-lg transition">Remove</button>` : ''}
                         </div>
                     </div>
                 `;
@@ -2533,42 +2531,52 @@
 
             const activeUser = state.profiles.find(p => p.id === state.activeProfileId);
             if (!activeUser) {
-                listEl.innerHTML = `<div class="px-4 py-6 text-center text-xs text-slate-400">No active user selected.</div>`;
+                listEl.innerHTML = `<div class="px-4 py-6 text-center text-xs text-slate-400 bg-white rounded-xl border border-dashed border-slate-300">No active user selected.</div>`;
                 return;
             }
             ensureProfileHasRoles(activeUser);
 
+            const DEFAULT_ROLE_NAMES = new Set(['charge nurse', 'virtual rn', 'pac']);
+
             listEl.innerHTML = activeUser.roles.map(r => {
                 const isActive = r.id === activeUser.activeRoleId;
-                const isDefault = r.id === activeUser.defaultRoleId;
-                const isRenaming = state.renamingRoleId === r.id;
+                const isDefaultStartup = r.id === activeUser.defaultRoleId;
+                const isProtectedRole = DEFAULT_ROLE_NAMES.has(String(r.name || '').trim().toLowerCase());
+                const isRenaming = !isProtectedRole && state.renamingRoleId === r.id;
                 const tplCount = Array.isArray(r.templates) ? r.templates.length : 0;
 
                 if (isRenaming) {
                     return `
-                        <div class="px-3.5 py-2.5 flex items-center gap-2 bg-indigo-50/60">
-                            <input type="text" id="renameRoleInput" value="${escapeHtml(r.name)}" maxlength="32" class="flex-1 text-xs font-medium bg-white border border-indigo-400 rounded-md px-2.5 py-1.5 focus:outline-none">
-                            <button type="button" data-save-rename-role="${escapeHtml(r.id)}" class="text-xs font-semibold bg-indigo-600 text-white px-2.5 py-1 rounded-md hover:bg-indigo-500">Save</button>
-                            <button type="button" data-cancel-rename-role class="text-xs text-slate-600 hover:underline px-1">Cancel</button>
+                        <div class="p-3 rounded-xl flex items-center gap-2 bg-indigo-50 border border-indigo-300 shadow-xs">
+                            <input type="text" id="renameRoleInput" value="${escapeHtml(r.name)}" maxlength="32" class="flex-1 text-xs font-semibold bg-white border border-indigo-400 rounded-lg px-2.5 py-1.5 focus:outline-none">
+                            <button type="button" data-save-rename-role="${escapeHtml(r.id)}" class="text-xs font-bold bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-500 transition">Save</button>
+                            <button type="button" data-cancel-rename-role class="text-xs font-semibold text-slate-600 hover:text-slate-900 px-1.5">Cancel</button>
                         </div>
                     `;
                 }
 
+                const cardStyle = isActive
+                    ? 'bg-white border-indigo-400 ring-1 ring-indigo-200 shadow-sm'
+                    : 'bg-white border-slate-200 hover:border-slate-300 shadow-xs';
+
                 return `
-                    <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 ${isActive ? 'bg-indigo-50/50' : 'hover:bg-slate-50'}">
-                        <div class="flex flex-col min-w-0">
+                    <div class="p-3 rounded-xl border transition flex items-center justify-between gap-2.5 ${cardStyle}">
+                        <div class="flex flex-col min-w-0 gap-1">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="text-sm font-semibold text-slate-800 truncate">${escapeHtml(r.name)}</span>
-                                ${isDefault ? '<span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-1.5 py-0.5 rounded-full">★ Default</span>' : ''}
-                                ${isActive ? '<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Active</span>' : ''}
+                                <span class="text-sm font-bold text-slate-800 truncate">${escapeHtml(r.name)}</span>
+                                ${isActive ? '<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-full">Active</span>' : ''}
+                                ${isDefaultStartup ? '<span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-full">★ Startup</span>' : ''}
                             </div>
-                            <span class="text-[11px] text-slate-400">${tplCount} template${tplCount === 1 ? '' : 's'}</span>
+                            <div class="flex items-center gap-2 text-[11px] text-slate-400">
+                                <span>${tplCount} template${tplCount === 1 ? '' : 's'}</span>
+                                ${isProtectedRole ? '<span class="text-slate-400">&bull; Locked default</span>' : ''}
+                            </div>
                         </div>
-                        <div class="flex items-center gap-1 shrink-0">
-                            ${!isDefault ? `<button type="button" data-set-default-role="${escapeHtml(r.id)}" class="text-xs font-semibold text-amber-700 hover:bg-amber-50 px-2 py-1 rounded" title="Open this role automatically when loading this profile">Set Default</button>` : ''}
-                            ${!isActive ? `<button type="button" data-switch-role="${escapeHtml(r.id)}" class="text-xs font-semibold text-indigo-700 hover:bg-indigo-50 px-2 py-1 rounded">Switch</button>` : ''}
-                            <button type="button" data-start-rename-role="${escapeHtml(r.id)}" class="text-xs font-medium text-blue-600 hover:bg-blue-50 px-2 py-1 rounded">Rename</button>
-                            ${activeUser.roles.length > 1 ? `<button type="button" data-delete-role="${escapeHtml(r.id)}" class="text-xs font-medium text-red-600 hover:bg-red-50 px-2 py-1 rounded">Remove</button>` : ''}
+                        <div class="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
+                            ${!isDefaultStartup ? `<button type="button" data-set-default-role="${escapeHtml(r.id)}" class="text-[11px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-lg transition" title="Open this role automatically when loading this profile">Set Startup</button>` : ''}
+                            ${!isActive ? `<button type="button" data-switch-role="${escapeHtml(r.id)}" class="text-[11px] font-bold text-white bg-indigo-600 hover:bg-indigo-500 px-2.5 py-1 rounded-lg shadow-xs transition">Switch</button>` : ''}
+                            ${!isProtectedRole ? `<button type="button" data-start-rename-role="${escapeHtml(r.id)}" class="text-[11px] font-semibold text-blue-700 hover:bg-blue-50 border border-blue-200 px-2 py-1 rounded-lg transition">Rename</button>` : ''}
+                            ${!isProtectedRole && activeUser.roles.length > 1 ? `<button type="button" data-delete-role="${escapeHtml(r.id)}" class="text-[11px] font-semibold text-red-600 hover:bg-red-50 border border-red-200 px-2 py-1 rounded-lg transition">Remove</button>` : ''}
                         </div>
                     </div>
                 `;
@@ -2859,11 +2867,11 @@
                             </div>
                         </div>
                         <div data-copy-tpl="${escapeHtml(tpl.id)}" class="tpl-preview-body flex-1 p-3.5 text-sm text-slate-700 leading-relaxed whitespace-pre-wrap cursor-pointer hover:bg-blue-50/20 transition" title="Click to copy message">${buildHighlightedHtml(tpl.body)}</div>
-                        <div class="px-3.5 py-2.5 bg-slate-50/60 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div class="px-3.5 py-2.5 bg-slate-50/60 border-t border-slate-100 flex flex-col gap-2">
                             <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 truncate">${escapeHtml(badgeCat)}</span>
-                            <button type="button" data-copy-tpl="${escapeHtml(tpl.id)}" class="copy-action-btn inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-xs transition cursor-pointer shrink-0">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                                <span>Copy</span>
+                            <button type="button" data-copy-tpl="${escapeHtml(tpl.id)}" class="copy-action-btn w-full inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                                <span>Copy Message</span>
                             </button>
                         </div>
                     </div>
@@ -2887,65 +2895,85 @@
             }
             listEl.innerHTML = hiddenTpls.map(t => `
                 <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-50">
-                    <span class="text-sm font-semibold text-slate-800 truncate">${escapeHtml(t.title)}</span>
-                    <button type="button" data-unhide-tpl="${escapeHtml(t.id)}" class="text-xs font-semibold text-blue-600 hover:bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md shrink-0 transition">Show</button>
+                    <div class="min-w-0">
+                        <span class="text-sm font-semibold text-slate-800 truncate block">${escapeHtml(t.title)}</span>
+                    </div>
+                    <button type="button" data-unhide-tpl="${escapeHtml(t.id)}" class="text-xs font-semibold text-blue-600 hover:bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md shrink-0 transition">
+                        Show
+                    </button>
                 </div>
             `).join('');
         }
 
-        function renderCategoryTabs() {
-            const selectEl = document.getElementById('categoryFilterSelect');
-            if (!selectEl) return;
-            const hasUncat = state.templates.some(t => !t.hidden && getTemplateCategories(t).length === 0);
-            const cats = [...state.categories];
-            if (hasUncat && !cats.includes('Uncategorized')) cats.push('Uncategorized');
-            if (state.activeCategory !== 'All' && !cats.includes(state.activeCategory)) {
-                state.activeCategory = 'All';
+        function saveDraftToHistoryIfNeeded() {
+            const hasAnyValue = state.variables.some(v => {
+                if (v.type === 'buttons') {
+                    return getButtonVarSelected(v.id).length > 0 || String(state.values[v.id + '__misc'] || '').trim().length > 0;
+                }
+                return String(state.values[v.id] || '').trim().length > 0;
+            });
+            if (!hasAnyValue) return false;
+
+            const activeUser = state.profiles.find(p => p.id === state.activeProfileId);
+            const activeRole = activeUser?.roles?.find(r => r.id === state.activeRoleId);
+            const userName = activeUser ? activeUser.name : 'Default User';
+            const roleName = activeRole ? activeRole.name : 'Default Role';
+
+            const fields = {};
+            const rawValues = {};
+            const summaryParts = [];
+            state.variables.forEach(v => {
+                const val = String(state.values[v.id] || '').trim();
+                if (val) {
+                    fields[v.label || v.token] = val;
+                    rawValues[v.id] = state.values[v.id];
+                    summaryParts.push(val);
+                }
+                if (v.type === 'buttons') {
+                    const sel = getButtonVarSelected(v.id);
+                    const misc = String(state.values[v.id + '__misc'] || '');
+                    if (sel.length > 0) rawValues[v.id + '__selected'] = [...sel];
+                    if (misc) rawValues[v.id + '__misc'] = misc;
+                }
+            });
+
+            const draftMessage = summaryParts.join(' - ');
+            const alreadyLogged = state.historyLog.some(entry =>
+                entry.user === userName &&
+                entry.role === roleName &&
+                Object.keys(fields).length > 0 &&
+                JSON.stringify(entry.fields || {}) === JSON.stringify(fields)
+            );
+            if (alreadyLogged) return false;
+
+            state.historyLog.unshift({
+                id: 'hist_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                timestamp: new Date().toLocaleString(),
+                user: userName,
+                role: roleName,
+                templateTitle: 'Saved Draft (Auto)',
+                patientKey: draftMessage.toLowerCase(),
+                message: draftMessage,
+                fields,
+                rawValues
+            });
+            updateHistoryBadge();
+            const histMenu = document.getElementById('historyLogMenu');
+            if (histMenu && !histMenu.classList.contains('hidden')) {
+                renderHistoryLog();
             }
-            selectEl.innerHTML = [
-                `<option value="All" ${state.activeCategory === 'All' ? 'selected' : ''}>All Categories</option>`,
-                ...cats.map(c => `<option value="${escapeHtml(c)}" ${state.activeCategory === c ? 'selected' : ''}>${escapeHtml(c)}</option>`)
-            ].join('');
-        }
-
-        function renderMacroLibrary(query = '') {
-            const listEl = document.getElementById('macroLibraryList');
-            if (!listEl) return;
-            const q = String(query || '').trim().toLowerCase();
-            const groups = [
-                { category: 'Charge Nurse', templates: CHARGE_NURSE_TEMPLATES },
-                { category: 'Virtual RN', templates: VIRTUAL_RN_TEMPLATES }
-            ];
-            const sectionsHtml = groups.map(group => {
-                const matched = group.templates.filter(t => {
-                    if (!q) return true;
-                    return `${t.title} ${t.body} ${group.category}`.toLowerCase().includes(q);
-                });
-                if (matched.length === 0) return '';
-                const itemsHtml = matched.map(t => `
-                    <div class="px-3 py-2 hover:bg-slate-50 flex items-center justify-between gap-2">
-                        <div class="min-w-0 flex-1">
-                            <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(t.title)}</p>
-                            <p class="text-[10px] text-slate-500 truncate">${escapeHtml(t.body)}</p>
-                        </div>
-                        <div class="flex items-center gap-1 shrink-0">
-                            <button type="button" data-lib-tpl-id="${escapeHtml(t.id)}" data-lib-copy-cat="${escapeHtml(group.category)}" class="text-[10px] font-semibold text-blue-700 hover:bg-blue-50 border border-blue-200 px-2 py-1 rounded">Copy</button>
-                            <button type="button" data-lib-tpl-id="${escapeHtml(t.id)}" data-lib-add-cat="${escapeHtml(group.category)}" class="text-[10px] font-semibold text-emerald-700 hover:bg-emerald-50 border border-emerald-200 px-2 py-1 rounded">+ Add</button>
-                        </div>
-                    </div>
-                `).join('');
-                return `
-                    <div>
-                        <div class="px-3 py-1.5 bg-slate-100/80 text-[10px] font-bold uppercase tracking-wider text-slate-500">${escapeHtml(group.category)}</div>
-                        ${itemsHtml}
-                    </div>
-                `;
-            }).filter(Boolean).join('');
-
-            listEl.innerHTML = sectionsHtml || `<div class="px-4 py-6 text-center text-xs text-slate-400">No default macros match "${escapeHtml(q)}".</div>`;
+            return true;
         }
 
         function recordHistoryEntry(templateObj, plainText) {
+            const hasAnyValue = state.variables.some(v => {
+                if (v.type === 'buttons') {
+                    return getButtonVarSelected(v.id).length > 0 || String(state.values[v.id + '__misc'] || '').trim().length > 0;
+                }
+                return String(state.values[v.id] || '').trim().length > 0;
+            });
+            if (!hasAnyValue) return;
+
             // Log de-identified usage metric to Firebase (zero PHI)
             logUsageMetric(templateObj);
 
@@ -3202,6 +3230,28 @@
             showToast(`Exported ${entries.length} entr${entries.length === 1 ? 'y' : 'ies'} (${scopeSlug}) to Excel CSV`);
         }
 
+        function renderCategoryTabs() {
+            const selectEl = document.getElementById('categoryFilterSelect');
+            if (!selectEl) return;
+            const hasUncategorized = state.templates.some(t => !t.hidden && getTemplateCategories(t).length === 0);
+            const validCategories = Array.isArray(state.categories) ? state.categories : [];
+
+            if (state.activeCategory !== 'All' && state.activeCategory !== 'Uncategorized' && !validCategories.includes(state.activeCategory)) {
+                state.activeCategory = 'All';
+            }
+
+            const options = [
+                `<option value="All" ${state.activeCategory === 'All' ? 'selected' : ''}>All Categories</option>`,
+                ...validCategories.map(cat => `<option value="${escapeHtml(cat)}" ${state.activeCategory === cat ? 'selected' : ''}>${escapeHtml(cat)}</option>`)
+            ];
+
+            if (hasUncategorized) {
+                options.push(`<option value="Uncategorized" ${state.activeCategory === 'Uncategorized' ? 'selected' : ''}>Uncategorized</option>`);
+            }
+
+            selectEl.innerHTML = options.join('');
+        }
+
         function populateCategorySelect(selectEl, selectedValue = '') {
             if (!selectEl) return;
             const options = [
@@ -3209,6 +3259,20 @@
                 ...state.categories.map(c => `<option value="${escapeHtml(c)}" ${c === selectedValue ? 'selected' : ''}>${escapeHtml(c)}</option>`)
             ];
             selectEl.innerHTML = options.join('');
+        }
+
+        function insertTextAtCursor(el, text) {
+            if (!el) return;
+            const start = typeof el.selectionStart === 'number' ? el.selectionStart : el.value.length;
+            const end = typeof el.selectionEnd === 'number' ? el.selectionEnd : el.value.length;
+            el.value = el.value.slice(0, start) + text + el.value.slice(end);
+            const nextPos = start + text.length;
+            el.focus();
+            try {
+                el.setSelectionRange(nextPos, nextPos);
+            } catch (err) {
+                // Ignore if selection range is unsupported
+            }
         }
 
         function renderModalVariablePills() {
@@ -3291,33 +3355,21 @@
         }
 
         function openModal(modalId) {
-            document.getElementById(modalId).classList.add('open');
+            const el = document.getElementById(modalId);
+            if (!el) {
+                console.warn(`openModal: modal "#${modalId}" not found in DOM.`);
+                return;
+            }
+            el.classList.add('open');
         }
 
         function closeModal(modalId) {
-            document.getElementById(modalId).classList.remove('open');
-        }
-
-        function openConfirmModal(message, onConfirm, requiredKeyword = null) {
-            document.getElementById('confirmModalMessage').textContent = message;
-            state.pendingConfirmCallback = onConfirm;
-            state.pendingConfirmKeyword = requiredKeyword;
-
-            const kwWrapper = document.getElementById('confirmKeywordWrapper');
-            const kwInput = document.getElementById('confirmKeywordInput');
-            const proceedBtn = document.getElementById('btnConfirmProceed');
-
-            if (requiredKeyword) {
-                kwWrapper.classList.remove('hidden');
-                kwInput.value = '';
-                proceedBtn.disabled = true;
-                openModal('confirmModal');
-                setTimeout(() => kwInput.focus(), 50);
-            } else {
-                kwWrapper.classList.add('hidden');
-                kwInput.value = '';
-                proceedBtn.disabled = false;
-                openModal('confirmModal');
+            const el = document.getElementById(modalId);
+            if (el) el.classList.remove('open');
+            if ((modalId === 'metricsModal' || modalId === 'profilesModal') && isAdminUnlocked) {
+                isAdminUnlocked = false;
+                if (state.historyScope === 'master') state.historyScope = 'user';
+                updateHistoryBadge();
             }
         }
 
@@ -3396,6 +3448,54 @@
             state.templates.splice(targetIdx, 0, moved);
             saveAllState();
             renderTemplates();
+        }
+
+        function renderMacroLibrary(query = '') {
+            const listEl = document.getElementById('macroLibraryList');
+            if (!listEl) return;
+
+            const q = String(query || '').trim().toLowerCase();
+            const groups = [
+                { cat: 'Charge Nurse', templates: CHARGE_NURSE_TEMPLATES },
+                { cat: 'Virtual RN', templates: VIRTUAL_RN_TEMPLATES }
+            ];
+
+            const htmlParts = [];
+            groups.forEach(({ cat, templates }) => {
+                const matches = templates.filter(t => {
+                    if (!q) return true;
+                    return `${t.title} ${t.body} ${cat}`.toLowerCase().includes(q);
+                });
+                if (matches.length === 0) return;
+
+                htmlParts.push(`
+                    <div class="px-3 py-1.5 bg-slate-100/90 border-b border-slate-200 flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">${escapeHtml(cat)}</span>
+                        <button type="button" data-lib-switch-role="${escapeHtml(cat)}" class="text-[10px] font-semibold text-indigo-600 hover:underline">Switch Role</button>
+                    </div>
+                `);
+
+                matches.forEach(t => {
+                    htmlParts.push(`
+                        <div class="px-3 py-2.5 hover:bg-slate-50 flex items-start justify-between gap-2">
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(t.title)}</p>
+                                <p class="text-[11px] text-slate-500 line-clamp-2 leading-snug mt-0.5">${escapeHtml(t.body)}</p>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" data-lib-tpl-id="${escapeHtml(t.id)}" data-lib-copy-cat="${escapeHtml(cat)}" class="text-[10px] font-semibold text-emerald-700 hover:bg-emerald-50 border border-emerald-200 px-2 py-1 rounded transition" title="Copy with current variables">Copy</button>
+                                <button type="button" data-lib-tpl-id="${escapeHtml(t.id)}" data-lib-add-cat="${escapeHtml(cat)}" class="text-[10px] font-semibold text-blue-700 hover:bg-blue-50 border border-blue-200 px-2 py-1 rounded transition" title="Add to current role">+ Add</button>
+                            </div>
+                        </div>
+                    `);
+                });
+            });
+
+            if (htmlParts.length === 0) {
+                listEl.innerHTML = `<div class="px-4 py-6 text-center text-xs text-slate-400">No default macros match "${escapeHtml(q)}".</div>`;
+                return;
+            }
+            listEl.innerHTML = htmlParts.join('');
         }
 
         function bindEvents() {
@@ -3751,27 +3851,45 @@
                 card.classList.add('drag-over');
             });
 
-            tplGrid.addEventListener('drop', (e) => {
-                const card = e.target.closest('.template-card');
-                if (!card || state.draggedTplIndex === null) return;
-                e.preventDefault();
-                const dropIndex = Number(card.dataset.tplIndex);
-                if (dropIndex !== state.draggedTplIndex) {
-                    const [moved] = state.templates.splice(state.draggedTplIndex, 1);
-                    state.templates.splice(dropIndex, 0, moved);
-                    saveAllState();
-                    renderTemplates();
+            // Clinical Resources Modal Event (Wound Care Resource & Hotkeys tabs)
+            const switchResourceTab = (tabName) => {
+                const isHotkeys = tabName === 'hotkeys';
+                const woundTabBtn = document.getElementById('btnResourceTabWound');
+                const hotkeysTabBtn = document.getElementById('btnResourceTabHotkeys');
+                const woundPanel = document.getElementById('resourcePanelWound');
+                const hotkeysPanel = document.getElementById('resourcePanelHotkeys');
+                const searchWrapper = document.getElementById('woundCareSearchWrapper');
+
+                if (woundPanel) woundPanel.classList.toggle('hidden', isHotkeys);
+                if (hotkeysPanel) hotkeysPanel.classList.toggle('hidden', !isHotkeys);
+                if (searchWrapper) searchWrapper.classList.toggle('hidden', isHotkeys);
+
+                if (woundTabBtn) {
+                    woundTabBtn.className = !isHotkeys
+                        ? 'text-xs font-bold bg-teal-600 text-white px-3 py-1.5 rounded-lg shadow-xs transition'
+                        : 'text-xs font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg transition';
                 }
+                if (hotkeysTabBtn) {
+                    hotkeysTabBtn.className = isHotkeys
+                        ? 'text-xs font-bold bg-teal-600 text-white px-3 py-1.5 rounded-lg shadow-xs transition'
+                        : 'text-xs font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg transition';
+                }
+            };
+
+            document.getElementById('btnResourceTabWound')?.addEventListener('click', () => switchResourceTab('wound'));
+            document.getElementById('btnResourceTabHotkeys')?.addEventListener('click', () => switchResourceTab('hotkeys'));
+
+            document.getElementById('btnOpenResources')?.addEventListener('click', () => {
+                switchResourceTab('wound');
+                const searchInput = document.getElementById('woundCareSearchInput');
+                if (searchInput) {
+                    searchInput.value = '';
+                    document.querySelectorAll('#woundCareTableBody tr').forEach(tr => tr.classList.remove('hidden'));
+                }
+                openModal('resourcesModal');
             });
 
-            tplGrid.addEventListener('dragend', () => {
-                state.draggedTplIndex = null;
-                tplGrid.querySelectorAll('.template-card').forEach(el => {
-                    el.classList.remove('dragging', 'drag-over');
-                });
-            });
-
-            // Personal Metrics Modal Event (no Admin password needed)
+            // My Stats (Personal Daily Usage) Event
             document.getElementById('btnOpenMyStatsModal')?.addEventListener('click', () => {
                 document.getElementById('moreToolsMenu')?.classList.add('hidden');
                 state.metricsViewMode = 'user';
@@ -3797,6 +3915,121 @@
                 }
                 openTeamMetrics();
             });
+
+            // Admin Diagnostics Self-Check
+            const runAppDiagnostics = () => {
+                const checks = [];
+                const addCheck = (ok, label, detail) => checks.push({ ok, label, detail });
+
+                const requiredIds = [
+                    'btnOpenNewTemplate', 'btnMacroLibrary', 'btnHistoryLog', 'btnOpenResources',
+                    'btnOpenMyStatsModal', 'btnOpenMetricsModal', 'btnHeaderQuickSaveHtml',
+                    'btnOpenDataModal', 'btnRunDiagnostics', 'btnClearAllVars',
+                    'userProfileSelect', 'userRoleSelect', 'variablesGrid', 'templatesGrid',
+                    'searchInput', 'woundCareSearchInput', 'woundCareTableBody',
+                    'resourcePanelWound', 'resourcePanelHotkeys',
+                    'resourcesModal', 'metricsModal', 'profilesModal', 'rolesModal',
+                    'adminUnlockModal', 'setProfilePasswordModal', 'confirmModal', 'diagnosticsModal'
+                ];
+
+                const missingIds = requiredIds.filter(id => !document.getElementById(id));
+                addCheck(
+                    missingIds.length === 0,
+                    'Core HTML Elements & Modals',
+                    missingIds.length === 0
+                        ? `All ${requiredIds.length} critical buttons, inputs, and modals found.`
+                        : `Missing IDs: ${missingIds.join(', ')}`
+                );
+
+                const woundRows = document.querySelectorAll('#woundCareTableBody tr').length;
+                addCheck(
+                    woundRows > 0,
+                    'Wound Care Static Resource',
+                    woundRows > 0 ? `${woundRows} wound care reference rows intact.` : 'Wound care table is empty!'
+                );
+
+                const profilesOk = Array.isArray(state.profiles) && state.profiles.length > 0;
+                const activeUser = state.profiles.find(p => p.id === state.activeProfileId);
+                addCheck(
+                    profilesOk && Boolean(activeUser),
+                    'User Profiles & Active Session',
+                    profilesOk && activeUser
+                        ? `${state.profiles.length} profiles loaded. Active: ${activeUser.name}.`
+                        : 'No valid active profile selected.'
+                );
+
+                const rolesCount = Array.isArray(activeUser?.roles) ? activeUser.roles.length : 0;
+                const defaultRole = activeUser?.roles?.find(r => r.id === activeUser.defaultRoleId);
+                addCheck(
+                    rolesCount > 0,
+                    'Roles & Default Role Mapping',
+                    rolesCount > 0
+                        ? `${rolesCount} roles available. Default: ${defaultRole ? defaultRole.name : 'Not set'}.`
+                        : 'Active user has no roles!'
+                );
+
+                const coreFns = {
+                    renderTemplates, renderVariableInputs, renderCategoryTabs,
+                    renderUserSwitcher, renderProfilesManager, renderRolesManager,
+                    renderMetricsDashboard, ensureRoleDefaults, insertTextAtCursor,
+                    saveDraftToHistoryIfNeeded
+                };
+                const missingFns = Object.entries(coreFns).filter(([, fn]) => typeof fn !== 'function').map(([k]) => k);
+                addCheck(
+                    missingFns.length === 0,
+                    'Core JS Helper Functions',
+                    missingFns.length === 0
+                        ? `All ${Object.keys(coreFns).length} core functions defined.`
+                        : `Missing functions: ${missingFns.join(', ')}`
+                );
+
+                addCheck(
+                    Boolean(currentUser && workspaceDocRef),
+                    'Cloud Sync Connection',
+                    currentUser && workspaceDocRef
+                        ? 'Connected to Firebase Firestore.'
+                        : 'Offline or still connecting (local changes still work).'
+                );
+
+                const listEl = document.getElementById('diagnosticsResultsList');
+                const summaryEl = document.getElementById('diagnosticsSummary');
+                const passCount = checks.filter(c => c.ok).length;
+                if (listEl) {
+                    listEl.innerHTML = checks.map(c => `
+                        <div class="flex items-start gap-2.5 p-2.5 rounded-lg border ${c.ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-red-50/80 border-red-200'}">
+                            <span class="text-sm shrink-0">${c.ok ? '✅' : '❌'}</span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold ${c.ok ? 'text-emerald-900' : 'text-red-900'}">${escapeHtml(c.label)}</p>
+                                <p class="text-[11px] ${c.ok ? 'text-emerald-700' : 'text-red-700'}">${escapeHtml(c.detail)}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                if (summaryEl) {
+                    summaryEl.textContent = `${passCount}/${checks.length} checks passed`;
+                    summaryEl.className = passCount === checks.length
+                        ? 'text-xs font-bold text-emerald-700'
+                        : 'text-xs font-bold text-red-700';
+                }
+            };
+
+            document.getElementById('btnRunDiagnostics')?.addEventListener('click', () => {
+                document.getElementById('moreToolsMenu')?.classList.add('hidden');
+                const launch = () => {
+                    runAppDiagnostics();
+                    openModal('diagnosticsModal');
+                };
+                if (!isAdminUnlocked) {
+                    pendingAdminAction = launch;
+                    document.getElementById('adminUnlockInput').value = '';
+                    document.getElementById('adminUnlockError').classList.add('hidden');
+                    openModal('adminUnlockModal');
+                    setTimeout(() => document.getElementById('adminUnlockInput').focus(), 50);
+                    return;
+                }
+                launch();
+            });
+            document.getElementById('btnRerunDiagnostics')?.addEventListener('click', runAppDiagnostics);
 
             document.getElementById('woundCareSearchInput')?.addEventListener('input', (e) => {
                 const q = String(e.target.value || '').trim().toLowerCase();
@@ -3827,7 +4060,14 @@
             });
 
             document.getElementById('btnExportMetricsCsv')?.addEventListener('click', exportMetricsToCsv);
-            document.getElementById('btnExportSessionHistoryFromMetrics')?.addEventListener('click', exportHistoryToCsv);
+            document.getElementById('btnExportSessionHistoryFromMetrics')?.addEventListener('click', () => {
+                const prevScope = state.historyScope;
+                if (isAdminUnlocked && state.metricsViewMode === 'team') {
+                    state.historyScope = 'master';
+                }
+                exportHistoryToCsv();
+                state.historyScope = prevScope;
+            });
 
             document.getElementById('btnClearMetrics')?.addEventListener('click', () => {
                 openConfirmModal(
@@ -3871,13 +4111,13 @@
                 openModal('editButtonVarModal');
             }
 
-            document.getElementById('editBtnOptionsList').addEventListener('input', (e) => {
+            document.getElementById('editBtnOptionsList')?.addEventListener('input', (e) => {
                 const inp = e.target.closest('[data-edit-opt-idx]');
                 if (!inp) return;
                 editingButtonOptions[Number(inp.dataset.editOptIdx)] = inp.value;
             });
 
-            document.getElementById('editBtnOptionsList').addEventListener('click', (e) => {
+            document.getElementById('editBtnOptionsList')?.addEventListener('click', (e) => {
                 const moveBtn = e.target.closest('[data-move-opt-idx]');
                 if (moveBtn && !moveBtn.disabled) {
                     const idx = Number(moveBtn.dataset.moveOptIdx);
@@ -3896,7 +4136,7 @@
                 renderEditBtnOptionsList();
             });
 
-            document.getElementById('addBtnOptionForm').addEventListener('submit', (e) => {
+            document.getElementById('addBtnOptionForm')?.addEventListener('submit', (e) => {
                 e.preventDefault();
                 const input = document.getElementById('newBtnOptionText');
                 const val = input.value.trim();
@@ -3906,7 +4146,7 @@
                 renderEditBtnOptionsList();
             });
 
-            document.getElementById('btnSaveButtonVarConfig').addEventListener('click', () => {
+            document.getElementById('btnSaveButtonVarConfig')?.addEventListener('click', () => {
                 const varId = document.getElementById('editBtnVarId').value;
                 const targetVar = state.variables.find(v => v.id === varId);
                 if (!targetVar) return;
@@ -3989,10 +4229,16 @@
             });
 
             document.getElementById('btnClearAllVars').addEventListener('click', () => {
+                const savedDraft = saveDraftToHistoryIfNeeded();
                 state.values = {};
                 renderVariableInputs();
                 renderTemplates();
-                showToast('All inputs cleared');
+                showToast(savedDraft ? 'Saved draft to History & cleared inputs' : 'All inputs cleared');
+                // Auto-focus first visible variable input for fast next-patient entry
+                setTimeout(() => {
+                    const firstInput = document.querySelector('#variablesGrid .var-input');
+                    if (firstInput) firstInput.focus();
+                }, 0);
             });
 
             document.getElementById('btnHiddenVars').addEventListener('click', () => {
@@ -4000,7 +4246,7 @@
                 openModal('hiddenVarsModal');
             });
 
-            document.getElementById('hiddenVarsList').addEventListener('click', (e) => {
+            document.getElementById('hiddenVarsList')?.addEventListener('click', (e) => {
                 const unhideBtn = e.target.closest('[data-unhide-var]');
                 if (!unhideBtn) return;
                 const targetVar = state.variables.find(v => v.id === unhideBtn.dataset.unhideVar);
@@ -4012,7 +4258,7 @@
                 showToast(`Restored "${targetVar.label}"`);
             });
 
-            document.getElementById('btnUnhideAllVars').addEventListener('click', () => {
+            document.getElementById('btnUnhideAllVars')?.addEventListener('click', () => {
                 state.variables.forEach(v => { v.hidden = false; });
                 saveAllState();
                 renderVariableInputs();
@@ -4021,12 +4267,12 @@
                 showToast('All variables restored');
             });
 
-            document.getElementById('btnHiddenTemplates').addEventListener('click', () => {
+            document.getElementById('btnHiddenTemplates')?.addEventListener('click', () => {
                 renderHiddenTemplatesManager();
                 openModal('hiddenTemplatesModal');
             });
 
-            document.getElementById('hiddenTemplatesList').addEventListener('click', (e) => {
+            document.getElementById('hiddenTemplatesList')?.addEventListener('click', (e) => {
                 const unhideBtn = e.target.closest('[data-unhide-tpl]');
                 if (!unhideBtn) return;
                 const tpl = state.templates.find(t => t.id === unhideBtn.dataset.unhideTpl);
@@ -4038,7 +4284,7 @@
                 showToast(`Restored "${tpl.title}"`);
             });
 
-            document.getElementById('btnUnhideAllTemplates').addEventListener('click', () => {
+            document.getElementById('btnUnhideAllTemplates')?.addEventListener('click', () => {
                 state.templates.forEach(t => { t.hidden = false; });
                 saveAllState();
                 renderTemplates();
@@ -4147,7 +4393,7 @@
             document.getElementById('profilesManagerList')?.addEventListener('click', (e) => {
                 const swBtn = e.target.closest('[data-switch-profile]');
                 if (swBtn) {
-                    switchToProfile(swBtn.dataset.switchProfile, isAdminUnlocked);
+                    switchToProfile(swBtn.dataset.switchProfile, false);
                     renderProfilesManager();
                     return;
                 }
@@ -4545,6 +4791,18 @@
             });
 
             document.addEventListener('click', (e) => {
+                const pwToggleBtn = e.target.closest('[data-toggle-pw]');
+                if (pwToggleBtn) {
+                    const targetInput = document.getElementById(pwToggleBtn.dataset.togglePw);
+                    if (targetInput) {
+                        const showing = targetInput.type === 'text';
+                        targetInput.type = showing ? 'password' : 'text';
+                        pwToggleBtn.classList.toggle('text-blue-600', !showing);
+                        pwToggleBtn.classList.toggle('text-slate-400', showing);
+                        targetInput.focus();
+                    }
+                    return;
+                }
                 if (libWrapper && !libWrapper.contains(e.target)) libMenu?.classList.add('hidden');
                 if (histWrapper && !histWrapper.contains(e.target)) histMenu?.classList.add('hidden');
                 if (moreWrapper && !moreWrapper.contains(e.target)) moreMenu?.classList.add('hidden');
@@ -4690,16 +4948,12 @@
                 openConfirmModal(
                     'This will clear all custom templates, categories, and fields and restore defaults. Are you sure?',
                     () => {
+                        const resetChad = createDefaultUserWorkspace('Chad Porter');
+                        resetChad.password = '1234';
                         state.profiles = [
                             createDefaultUserWorkspace('Default User'),
-                            createDefaultUserWorkspace('Chad Porter'),
                             createDefaultUserWorkspace('Garrett DeMartinis'),
-                            createDefaultUserWorkspace('Corina Chirazi'),
-                            createDefaultUserWorkspace('Sean Perry'),
-                            createDefaultUserWorkspace('Teresa Hexter'),
-                            createDefaultUserWorkspace('Joslyn Powell'),
-                            createDefaultUserWorkspace('Gina Cotton'),
-                            createDefaultUserWorkspace('Taylore Batchelor')
+                            resetChad
                         ];
                         state.activeProfileId = state.profiles[0].id;
                         state.values = {};
@@ -4757,6 +5011,45 @@
                         return;
                     }
                     document.querySelectorAll('.modal-backdrop.open').forEach(m => closeModal(m.id));
+                    return;
+                }
+
+                // Ctrl+Enter / Cmd+Enter: Copy first visible template card
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    const hasOpenModal = Boolean(document.querySelector('.modal-backdrop.open'));
+                    if (!hasOpenModal) {
+                        const firstCopyBtn = document.querySelector('#templatesGrid .copy-action-btn[data-copy-tpl]');
+                        if (firstCopyBtn) {
+                            e.preventDefault();
+                            firstCopyBtn.click();
+                        }
+                    }
+                    return;
+                }
+
+                // Ctrl+Shift+X / Cmd+Shift+X: Save draft to History & clear all fields
+                if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'x') {
+                    const hasOpenModal = Boolean(document.querySelector('.modal-backdrop.open'));
+                    if (!hasOpenModal) {
+                        e.preventDefault();
+                        document.getElementById('btnClearAllVars')?.click();
+                    }
+                    return;
+                }
+
+                // Ctrl+K / Cmd+K or "/" (outside inputs): Smart search focus
+                const activeTag = (document.activeElement?.tagName || '').toLowerCase();
+                const isTyping = activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select';
+                if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !isTyping)) {
+                    const resModalOpen = document.getElementById('resourcesModal')?.classList.contains('open');
+                    const targetSearch = resModalOpen
+                        ? document.getElementById('woundCareSearchInput')
+                        : document.getElementById('searchInput');
+                    if (targetSearch) {
+                        e.preventDefault();
+                        targetSearch.focus();
+                        targetSearch.select();
+                    }
                 }
             });
         }
