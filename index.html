@@ -489,6 +489,13 @@
                         </div>
                     </div>
                 </div>
+                <!-- Clinical Resources Button -->
+                <button type="button" id="btnOpenResources" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg border border-slate-700 shadow-sm transition" title="Open Quick Clinical Resources (e.g., Wound Care Reference)">
+                    <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+                    </svg>
+                    <span class="hidden sm:inline">Resources</span>
+                </button>
                 <!-- More Tools Dropdown (Admin / Less-used actions) -->
                 <div class="relative" id="moreToolsWrapper">
                     <button type="button" id="btnMoreTools" class="inline-flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-2 rounded-lg border border-slate-700 transition" title="More tools (Metrics, Save File, Backup)">
@@ -1098,6 +1105,192 @@
         </div>
     </div>
 
+    <!-- ======================================================================
+         MODAL 15: Quick Clinical Resources (Wound Care Resource)
+         ====================================================================== -->
+    <div id="resourcesModal" class="modal-backdrop z-[65]">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl overflow-hidden flex flex-col max-h-[88vh]">
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-900 text-white">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-teal-600/90 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-bold leading-tight">Clinical Resources</h2>
+                        <p class="text-[11px] text-slate-300">Quick bedside reference guides</p>
+                    </div>
+                </div>
+                <button type="button" data-close-modal="resourcesModal" class="text-slate-300 hover:text-white p-1.5 rounded-lg transition">✕</button>
+            </div>
+
+            <!-- Resource Tabs & Search Bar -->
+            <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button type="button" class="text-xs font-bold bg-teal-600 text-white px-3 py-1.5 rounded-lg shadow-xs">Wound Care Resource</button>
+                </div>
+                <div class="relative w-full sm:w-64">
+                    <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                    </svg>
+                    <input type="text" id="woundCareSearchInput" placeholder="Filter wound bed, dressing, rule..." autocomplete="off" class="w-full text-xs bg-white border border-slate-300 rounded-lg pl-8 pr-3 py-1.5 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500">
+                </div>
+            </div>
+
+            <!-- Scrollable Resource Content -->
+            <div class="p-4 sm:p-5 overflow-y-auto flex-1 bg-slate-50/40 space-y-5">
+                <!-- Clinical Note -->
+                <div class="bg-teal-50/80 border border-teal-200 rounded-xl px-4 py-2.5 text-xs text-teal-900 leading-relaxed">
+                    <strong>Note:</strong> General clinical baselines only&mdash;follow provider orders and product instructions. Change any dressing early for strikethrough, loosening, rolled edges, or contamination, and document the trigger.
+                </div>
+
+                <!-- 1. Dressing Selection & Typical Change Frequency Table -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+                    <div class="px-4 py-2.5 bg-slate-100/80 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-700">
+                        Dressing Selection &amp; Typical Change Frequency
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                                    <th class="px-4 py-3 w-[20%]">Wound Bed / Goal</th>
+                                    <th class="px-4 py-3 w-[23%]">Primary Dressing</th>
+                                    <th class="px-4 py-3 w-[29%]">Typical Change Frequency</th>
+                                    <th class="px-4 py-3 w-[28%]">Key Rule / Caution</th>
+                                </tr>
+                            </thead>
+                            <tbody id="woundCareTableBody" class="divide-y divide-slate-200 text-slate-700 align-top">
+                                <tr class="hover:bg-teal-50/30 transition">
+                                    <td class="px-4 py-3 font-bold text-slate-900">Granulating / Moist</td>
+                                    <td class="px-4 py-3 font-medium text-teal-800">Hydrogel, Foam, or Hydrocolloid</td>
+                                    <td class="px-4 py-3 space-y-1">
+                                        <div><span class="font-semibold text-slate-800">Hydrogel:</span> Daily (every 24 hrs)</div>
+                                        <div><span class="font-semibold text-slate-800">Foam:</span> Every 3–7 days (up to 7 if intact)</div>
+                                        <div><span class="font-semibold text-slate-800">Hydrocolloid:</span> Every 3–7 days</div>
+                                    </td>
+                                    <td class="px-4 py-3">Maintain moist healing environment; protect periwound with barrier film (e.g., Cavilon/SurePrep).</td>
+                                </tr>
+                                <tr class="hover:bg-teal-50/30 transition">
+                                    <td class="px-4 py-3 font-bold text-slate-900">Slough / Needs Autolytic Debridement</td>
+                                    <td class="px-4 py-3 font-medium text-teal-800">Hydrogel, Honey (e.g., Medihoney), or Hydrocolloid</td>
+                                    <td class="px-4 py-3 space-y-1">
+                                        <div><span class="font-semibold text-slate-800">Hydrogel:</span> Daily (every 24 hrs)</div>
+                                        <div><span class="font-semibold text-slate-800">Honey:</span> Every 1–3 days (up to 7 depending on exudate)</div>
+                                        <div><span class="font-semibold text-slate-800">Hydrocolloid:</span> Every 3–7 days</div>
+                                    </td>
+                                    <td class="px-4 py-3"><span class="font-semibold text-amber-800">Caution:</span> Avoid on dry ischemic limbs without verified perfusion.</td>
+                                </tr>
+                                <tr class="hover:bg-teal-50/30 transition">
+                                    <td class="px-4 py-3 font-bold text-slate-900">Heavy Exudate</td>
+                                    <td class="px-4 py-3 font-medium text-teal-800">Alginate, Hydrofiber, or Superabsorbent Foam</td>
+                                    <td class="px-4 py-3 space-y-1">
+                                        <div><span class="font-semibold text-slate-800">Alginate / Hydrofiber:</span> Every 1–3 days (when saturated/gelled)</div>
+                                        <div><span class="font-semibold text-slate-800">Superabsorbent Foam:</span> Every 2–4 days (up to 7 max)</div>
+                                    </td>
+                                    <td class="px-4 py-3">Pack loosely to dead space; avoid tight packing that causes ischemia.</td>
+                                </tr>
+                                <tr class="hover:bg-teal-50/30 transition">
+                                    <td class="px-4 py-3 font-bold text-slate-900">Dry, Stable, Intact Eschar (Heel / Lower Limb)</td>
+                                    <td class="px-4 py-3 font-medium text-teal-800">Keep dry &amp; intact (paint w/ Betadine if ordered); offload</td>
+                                    <td class="px-4 py-3 space-y-1">
+                                        <div><span class="font-semibold text-slate-800">Betadine paint:</span> Daily (every 24 hrs) or per order</div>
+                                        <div><span class="font-semibold text-slate-800">Open to air / dry gauze:</span> Inspect daily; replace gauze if soiled</div>
+                                    </td>
+                                    <td class="px-4 py-3"><span class="font-semibold text-red-700">Do NOT debride</span> or apply moist/occlusive dressings if perfusion is poor/unverified.</td>
+                                </tr>
+                                <tr class="hover:bg-teal-50/30 transition">
+                                    <td class="px-4 py-3 font-bold text-slate-900">Enzymatic Debridement (e.g., Santyl)</td>
+                                    <td class="px-4 py-3 font-medium text-teal-800">Collagenase + moist gauze/secondary</td>
+                                    <td class="px-4 py-3">Every 24 hrs (daily), or more often if soiled</td>
+                                    <td class="px-4 py-3"><span class="font-semibold text-red-700">Do NOT pair</span> with silver, iodine, or Dakin's (inactivates enzyme).</td>
+                                </tr>
+                                <tr class="hover:bg-teal-50/30 transition">
+                                    <td class="px-4 py-3 font-bold text-slate-900">Fragile Skin / Skin Tears</td>
+                                    <td class="px-4 py-3 font-medium text-teal-800">Silicone non-adherent contact layer + tubular mesh (Surgilast/Tubifast)</td>
+                                    <td class="px-4 py-3 space-y-1">
+                                        <div><span class="font-semibold text-slate-800">Contact layer:</span> Every 3–7 days</div>
+                                        <div><span class="font-semibold text-slate-800">Outer wrap / tubular mesh:</span> Inspect/change as needed for drainage or dislodgement</div>
+                                    </td>
+                                    <td class="px-4 py-3">Avoid aggressive adhesives; note arrow direction on dressing for removal.</td>
+                                </tr>
+                                <tr class="hover:bg-teal-50/30 transition">
+                                    <td class="px-4 py-3 font-bold text-slate-900">Signs of Local Infection / Biofilm</td>
+                                    <td class="px-4 py-3 font-medium text-teal-800">Antimicrobial (Silver, PHMB, Iodine, Cadexomer Iodine)</td>
+                                    <td class="px-4 py-3 space-y-1">
+                                        <div><span class="font-semibold text-slate-800">Silver / PHMB:</span> Every 1–3 days (some extended-release foams up to 7 days)</div>
+                                        <div><span class="font-semibold text-slate-800">Iodine / Cadexomer Iodine:</span> Daily to every 3 days (change when color fades)</div>
+                                    </td>
+                                    <td class="px-4 py-3"><span class="font-semibold text-amber-800">Reassess after ~14 days;</span> escalate to provider if systemic signs appear.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2. Assessment Template & Discharge Instructions Side by Side -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Complicated Wounds: Quick Clinical Tips -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
+                        <div class="px-4 py-2.5 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Complicated Wounds: Quick Tips</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-full">Clinical Pearls</span>
+                        </div>
+                        <div class="p-4 text-xs leading-relaxed text-slate-700 space-y-2.5 flex-1">
+                            <div>
+                                <p class="font-bold text-slate-900">1. Vascular / Perfusion First</p>
+                                <p class="text-slate-600">Never apply moist/occlusive dressings or debride dry lower-limb/heel eschar until arterial perfusion is verified (pulses/Doppler/ABI).</p>
+                            </div>
+                            <div>
+                                <p class="font-bold text-slate-900">2. Tunneling &amp; Undermining</p>
+                                <p class="text-slate-600">Measure depth in cm using a cotton-tipped applicator (clock-face). Pack loosely to eliminate dead space&mdash;count packing strips in and out.</p>
+                            </div>
+                            <div>
+                                <p class="font-bold text-slate-900">3. Non-Healing / Stalled Wounds</p>
+                                <p class="text-slate-600">If size isn&rsquo;t reducing ~20&ndash;30% over 2&ndash;4 weeks, reassess offloading, nutrition (protein/glucose), perfusion, and possible biofilm.</p>
+                            </div>
+                            <div>
+                                <p class="font-bold text-slate-900">4. Enzymatic Compatibility</p>
+                                <p class="text-slate-600">Keep collagenase (e.g., Santyl) strictly separate from silver, iodine, or Dakin&rsquo;s&mdash;heavy metals/oxidizers inactivate it.</p>
+                            </div>
+                            <div>
+                                <p class="font-bold text-slate-900">5. Periwound Protection</p>
+                                <p class="text-slate-600">Maceration widens wounds fast. Use barrier film on intact edges and step up absorbency if drainage pools under the dressing.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Patient Discharge / Home Care Instructions -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
+                        <div class="px-4 py-2.5 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Patient Discharge / Home Care Instructions</span>
+                            <button type="button" id="btnCopyWoundDischarge" class="text-[11px] font-semibold text-teal-700 hover:bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-md transition">Copy Instructions</button>
+                        </div>
+                        <div class="p-4 text-xs leading-relaxed text-slate-700 space-y-3 flex-1">
+                            <ol class="list-decimal list-inside space-y-1.5">
+                                <li>Wash hands with soap and water for 20 seconds before and after touching your wound or dressing.</li>
+                                <li>Clean gently with mild soap and clean running water (or normal saline, as directed). Pat dry gently with a clean gauze or towel&mdash;do not rub.</li>
+                                <li>Apply your clean dressing as instructed. Keep the dressing clean, dry, and intact. Avoid soaking the wound in baths, pools, or hot tubs until cleared by your provider.</li>
+                                <li>Change your dressing on schedule (every [__] days), or sooner if it becomes wet, loose, soiled, or leaks through.</li>
+                                <li>Watch for healing: Mild pinkness and a small amount of clear or slightly pink drainage can be normal early on.</li>
+                            </ol>
+                            <div class="bg-red-50 border border-red-200 rounded-lg p-3 space-y-1.5">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-red-700">When to Call Your Provider (Red Flags)</p>
+                                <ul class="list-disc list-inside text-[11.5px] text-red-900 space-y-1">
+                                    <li>Fever of 101.5&deg;F (38.6&deg;C) or higher, or new chills.</li>
+                                    <li>Redness, warmth, or swelling that is spreading outward from the wound edges.</li>
+                                    <li>Thick yellow, green, or foul-smelling drainage.</li>
+                                    <li>Pain that suddenly worsens or does not improve with prescribed medication.</li>
+                                    <li>Wound edges opening up or bleeding that does not stop with 10 minutes of firm, steady pressure.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Embedded Portable Snapshot Container -->
     <script id="embedded-app-data" type="application/json">null</script>
 
@@ -1216,6 +1409,28 @@
             };
         }
 
+        function ensureRoleDefaults(role) {
+            if (!role || typeof role !== 'object') return;
+            const roleNameLower = String(role.name || '').trim().toLowerCase();
+            if (!Array.isArray(role.categories) || role.categories.length === 0) {
+                role.categories = [...DEFAULT_CATEGORIES];
+            }
+            if (!Array.isArray(role.variables) || role.variables.length === 0) {
+                const sourceVars = roleNameLower === 'virtual rn' ? VIRTUAL_RN_VARIABLES : CHARGE_NURSE_VARIABLES;
+                role.variables = sourceVars.map(v => ({ ...v }));
+            }
+            if (!Array.isArray(role.templates) || role.templates.length === 0) {
+                const sourceTpls = roleNameLower === 'virtual rn' ? VIRTUAL_RN_TEMPLATES : CHARGE_NURSE_TEMPLATES;
+                role.templates = sourceTpls.map(t => ({
+                    ...t,
+                    id: t.id + '_' + Math.random().toString(36).slice(2, 6)
+                }));
+            }
+            if (!role.emptyMode) {
+                role.emptyMode = 'blank';
+            }
+        }
+
         function ensureProfileHasRoles(profile) {
             if (!profile) return;
             if (!Array.isArray(profile.roles) || profile.roles.length === 0) {
@@ -1246,89 +1461,8 @@
             if (!profile.activeRoleId || !profile.roles.some(r => r.id === profile.activeRoleId)) {
                 profile.activeRoleId = profile.roles[0].id;
             }
-        }
-
-        function ensureRoleDefaults(role) {
-            if (!role) return;
-            const roleNameLower = String(role.name || '').trim().toLowerCase();
-            if (!Array.isArray(role.categories) || role.categories.length === 0) {
-                role.categories = [...DEFAULT_CATEGORIES];
-            }
-            if (roleNameLower === 'charge nurse' || roleNameLower === 'pac') {
-                if (!Array.isArray(role.templates)) role.templates = [];
-                if (Array.isArray(role.variables)) {
-                    const reasonVar = role.variables.find(v => v && v.type === 'buttons' && (v.id === 'reason' || String(v.token || '').toLowerCase() === 'reason'));
-                    if (reasonVar && Array.isArray(reasonVar.options)) {
-                        const existingOther = reasonVar.options.filter(opt => !PRIORITY_REASON_BUTTONS.includes(opt));
-                        reasonVar.options = [...PRIORITY_REASON_BUTTONS, ...existingOther];
-                    }
-                }
-                const vrnPrefixes = ['tpl_admission', 'tpl_avs', 'tpl_utf', 'tpl_discharge', 'tpl_mri'];
-                role.templates = role.templates.filter(t => {
-                    const idStr = String(t?.id || '');
-                    return !vrnPrefixes.some(p => idStr.startsWith(p));
-                });
-                const consult = role.templates.find(t => t && String(t.id || '').startsWith('tpl_charge_nurse_main'));
-                if (!consult) {
-                    role.templates.unshift({
-                        ...CHARGE_NURSE_TEMPLATES[0],
-                        id: 'tpl_charge_nurse_main_' + Math.random().toString(36).slice(2, 6)
-                    });
-                } else {
-                    consult.categories = Array.from(new Set([...getTemplateCategories(consult), 'Charge Nurse', 'PAC']));
-                    consult.category = consult.categories[0];
-                    const reasonTokenRegex = /\{\{\s*Reason\s*\}\}/i;
-                    if (!/^\s*\{\{\s*Reason\s*\}\}/i.test(consult.body || '')) {
-                        const withoutReason = (consult.body || '')
-                            .replace(reasonTokenRegex, '')
-                            .replace(/(?:\s*-\s*){2,}/g, ' - ')
-                            .replace(/^\s*-\s*|\s*-\s*$/g, '')
-                            .trim();
-                        consult.body = withoutReason ? `{{Reason}} - ${withoutReason}` : '{{Reason}}';
-                    }
-                }
-            } else if (roleNameLower === 'virtual rn' && Array.isArray(role.templates)) {
-                const vrnPrefixes = ['tpl_admission', 'tpl_avs', 'tpl_utf', 'tpl_discharge', 'tpl_mri', 'tpl_med_rec_incomplete', 'tpl_communication'];
-                const hasMedRec = role.templates.some(t => String(t?.id || '').startsWith('tpl_med_rec_incomplete'));
-                if (!hasMedRec) {
-                    const medRecDef = VIRTUAL_RN_TEMPLATES.find(d => d.id === 'tpl_med_rec_incomplete');
-                    if (medRecDef) {
-                        role.templates.push({
-                            ...medRecDef,
-                            id: 'tpl_med_rec_incomplete_' + Math.random().toString(36).slice(2, 6)
-                        });
-                    }
-                }
-                const hasCommunication = role.templates.some(t => String(t?.id || '').startsWith('tpl_communication'));
-                if (!hasCommunication) {
-                    const commDef = VIRTUAL_RN_TEMPLATES.find(d => d.id === 'tpl_communication');
-                    if (commDef) {
-                        role.templates.push({
-                            ...commDef,
-                            id: 'tpl_communication_' + Math.random().toString(36).slice(2, 6)
-                        });
-                    }
-                }
-                role.templates.forEach(t => {
-                    const idStr = String(t?.id || '');
-                    if (vrnPrefixes.some(p => idStr.startsWith(p))) {
-                        const cats = getTemplateCategories(t);
-                        if (!cats.includes('Virtual RN')) {
-                            t.categories = [...cats, 'Virtual RN'];
-                            t.category = t.categories[0];
-                        }
-                        if (idStr.startsWith('tpl_avs')) {
-                            t.body = VIRTUAL_RN_TEMPLATES.find(d => d.id === 'tpl_avs').body;
-                        } else if (idStr.startsWith('tpl_utf')) {
-                            t.body = VIRTUAL_RN_TEMPLATES.find(d => d.id === 'tpl_utf').body;
-                        } else if (idStr.startsWith('tpl_mri')) {
-                            t.body = VIRTUAL_RN_TEMPLATES.find(d => d.id === 'tpl_mri').body;
-                        }
-                        if (!/\{\{\s*misc\s*\}\}/i.test(t.body)) {
-                            t.body = t.body.trimEnd() + '\n\n{{Misc}}';
-                        }
-                    }
-                });
+            if (!profile.defaultRoleId || !profile.roles.some(r => r.id === profile.defaultRoleId)) {
+                profile.defaultRoleId = profile.activeRoleId || profile.roles[0].id;
             }
         }
 
@@ -1340,6 +1474,7 @@
                 id: 'user_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                 name,
                 activeRoleId: virtualRole.id,
+                defaultRoleId: virtualRole.id,
                 roles: [chargeRole, virtualRole, pacRole],
                 templates: virtualRole.templates,
                 categories: virtualRole.categories,
@@ -1481,6 +1616,7 @@
             ensureProfileHasRoles(profile);
             state.activeProfileId = profile.id;
             const targetRole = (preserveActiveRole && state.activeRoleId && profile.roles.find(r => r.id === state.activeRoleId))
+                || (profile.defaultRoleId && profile.roles.find(r => r.id === profile.defaultRoleId))
                 || profile.roles.find(r => r.id === profile.activeRoleId)
                 || profile.roles[0];
             if (targetRole) {
@@ -2385,6 +2521,7 @@
 
             listEl.innerHTML = activeUser.roles.map(r => {
                 const isActive = r.id === activeUser.activeRoleId;
+                const isDefault = r.id === activeUser.defaultRoleId;
                 const isRenaming = state.renamingRoleId === r.id;
                 const tplCount = Array.isArray(r.templates) ? r.templates.length : 0;
 
@@ -2401,13 +2538,15 @@
                 return `
                     <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 ${isActive ? 'bg-indigo-50/50' : 'hover:bg-slate-50'}">
                         <div class="flex flex-col min-w-0">
-                            <div class="flex items-center gap-2">
+                            <div class="flex items-center gap-1.5 flex-wrap">
                                 <span class="text-sm font-semibold text-slate-800 truncate">${escapeHtml(r.name)}</span>
+                                ${isDefault ? '<span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-1.5 py-0.5 rounded-full">★ Default</span>' : ''}
                                 ${isActive ? '<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Active</span>' : ''}
                             </div>
                             <span class="text-[11px] text-slate-400">${tplCount} template${tplCount === 1 ? '' : 's'}</span>
                         </div>
                         <div class="flex items-center gap-1 shrink-0">
+                            ${!isDefault ? `<button type="button" data-set-default-role="${escapeHtml(r.id)}" class="text-xs font-semibold text-amber-700 hover:bg-amber-50 px-2 py-1 rounded" title="Open this role automatically when loading this profile">Set Default</button>` : ''}
                             ${!isActive ? `<button type="button" data-switch-role="${escapeHtml(r.id)}" class="text-xs font-semibold text-indigo-700 hover:bg-indigo-50 px-2 py-1 rounded">Switch</button>` : ''}
                             <button type="button" data-start-rename-role="${escapeHtml(r.id)}" class="text-xs font-medium text-blue-600 hover:bg-blue-50 px-2 py-1 rounded">Rename</button>
                             ${activeUser.roles.length > 1 ? `<button type="button" data-delete-role="${escapeHtml(r.id)}" class="text-xs font-medium text-red-600 hover:bg-red-50 px-2 py-1 rounded">Remove</button>` : ''}
@@ -3622,24 +3761,43 @@
                 openModal('metricsModal');
             });
 
-            // Admin Metrics Modal Events
-            document.getElementById('btnOpenMetricsModal')?.addEventListener('click', () => {
-                document.getElementById('moreToolsMenu')?.classList.add('hidden');
-                if (!isAdminUnlocked) {
-                    pendingAdminAction = () => {
-                        state.metricsViewMode = 'team';
-                        renderMetricsDashboard();
-                        openModal('metricsModal');
-                    };
-                    document.getElementById('adminUnlockInput').value = '';
-                    document.getElementById('adminUnlockError').classList.add('hidden');
-                    openModal('adminUnlockModal');
-                    setTimeout(() => document.getElementById('adminUnlockInput').focus(), 50);
-                    return;
+            // Clinical Resources Modal Event (Wound Care Resource)
+            document.getElementById('btnOpenResources')?.addEventListener('click', () => {
+                const searchInput = document.getElementById('woundCareSearchInput');
+                if (searchInput) {
+                    searchInput.value = '';
+                    document.querySelectorAll('#woundCareTableBody tr').forEach(tr => tr.classList.remove('hidden'));
                 }
-                state.metricsViewMode = 'team';
-                renderMetricsDashboard();
-                openModal('metricsModal');
+                openModal('resourcesModal');
+                setTimeout(() => searchInput?.focus(), 50);
+            });
+
+            document.getElementById('woundCareSearchInput')?.addEventListener('input', (e) => {
+                const q = String(e.target.value || '').trim().toLowerCase();
+                document.querySelectorAll('#woundCareTableBody tr').forEach(tr => {
+                    const match = !q || tr.textContent.toLowerCase().includes(q);
+                    tr.classList.toggle('hidden', !match);
+                });
+            });
+
+            document.getElementById('btnCopyWoundDischarge')?.addEventListener('click', () => {
+                const text = [
+                    'WOUND CARE HOME INSTRUCTIONS',
+                    '1. Wash hands with soap and water for 20 seconds before and after touching your wound or dressing.',
+                    '2. Clean gently with mild soap and clean running water (or normal saline, as directed). Pat dry gently with a clean gauze or towel—do not rub.',
+                    '3. Apply your clean dressing as instructed. Keep the dressing clean, dry, and intact. Avoid soaking the wound in baths, pools, or hot tubs until cleared by your provider.',
+                    '4. Change your dressing on schedule (every [__] days), or sooner if it becomes wet, loose, soiled, or leaks through.',
+                    '5. Watch for healing: Mild pinkness and a small amount of clear or slightly pink drainage can be normal early on.',
+                    '',
+                    'WHEN TO CALL YOUR PROVIDER (RED FLAGS)',
+                    '- Fever of 101.5°F (38.6°C) or higher, or new chills.',
+                    '- Redness, warmth, or swelling that is spreading outward from the wound edges.',
+                    '- Thick yellow, green, or foul-smelling drainage.',
+                    '- Pain that suddenly worsens or does not improve with prescribed medication.',
+                    '- Wound edges opening up or bleeding that does not stop with 10 minutes of firm, steady pressure.'
+                ].join('\n');
+                copyTextToClipboard(text);
+                showToast('Copied patient discharge instructions!');
             });
 
             document.getElementById('btnExportMetricsCsv')?.addEventListener('click', exportMetricsToCsv);
@@ -4123,6 +4281,20 @@
             });
 
             document.getElementById('rolesManagerList')?.addEventListener('click', (e) => {
+                const defaultBtn = e.target.closest('[data-set-default-role]');
+                if (defaultBtn) {
+                    const activeUser = state.profiles.find(p => p.id === state.activeProfileId);
+                    if (!activeUser) return;
+                    const roleId = defaultBtn.dataset.setDefaultRole;
+                    const targetRole = activeUser.roles.find(r => r.id === roleId);
+                    if (!targetRole) return;
+                    activeUser.defaultRoleId = roleId;
+                    saveAllState();
+                    renderRolesManager();
+                    showToast(`Default role for ${activeUser.name} set to "${targetRole.name}"`);
+                    return;
+                }
+
                 const swBtn = e.target.closest('[data-switch-role]');
                 if (swBtn) {
                     switchToRole(swBtn.dataset.switchRole);
