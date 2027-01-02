@@ -370,6 +370,24 @@
             display: flex !important;
         }
 
+        /* Read-Only Lock for Default User (Admin can still edit) */
+        body.default-user-locked #btnOpenNewTemplate,
+        body.default-user-locked #btnEmptyCreate,
+        body.default-user-locked #btnToggleLayoutEdit,
+        body.default-user-locked #btnAddCustomVar,
+        body.default-user-locked #btnManageCategories,
+        body.default-user-locked .var-field-actions,
+        body.default-user-locked .var-drag-dots,
+        body.default-user-locked .tpl-card-actions,
+        body.default-user-locked .template-card:hover .tpl-card-actions {
+            display: none !important;
+        }
+
+        body.default-user-locked .var-label,
+        body.default-user-locked .tpl-drag-handle {
+            cursor: default !important;
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
@@ -606,6 +624,9 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                     </svg>
                     <span>Profile: <span id="activeUserBannerName">No User Selected</span></span>
+                </span>
+                <span id="defaultUserLockBadge" class="hidden inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-1 rounded-md" title="This shared setup is locked so it stays the same for everyone. Switch to your own profile to make changes.">
+                    🔒 Shared Setup
                 </span>
                 <span id="activeRoleBanner" class="inline-flex items-center gap-1.5 font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-md">
                     <span>Role: <span id="activeRoleBannerName">Default Role</span></span>
@@ -1301,6 +1322,37 @@
         </div>
     </div>
 
+    <!-- ======================================================================
+         MODAL 17: Custom Variable Rule (Prefix / Suffix)
+         ====================================================================== -->
+    <div id="varRuleModal" class="modal-backdrop z-[88]">
+        <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-sm overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-900 text-white">
+                <h2 id="varRuleModalTitle" class="text-base font-bold">Variable Rule</h2>
+                <button type="button" data-close-modal="varRuleModal" class="text-slate-300 hover:text-white p-1 rounded-lg">✕</button>
+            </div>
+            <form id="varRuleForm" class="p-5 space-y-3.5">
+                <input type="hidden" id="varRuleTargetId">
+                <p class="text-xs text-slate-600">Automatically add text before or after what you type (only when this field is non-empty). Use <code class="bg-slate-100 px-1 rounded">\n</code> for a new line.</p>
+                <div class="space-y-1">
+                    <label for="varRulePrefixInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Add Before (Prefix)</label>
+                    <input type="text" id="varRulePrefixInput" placeholder="e.g., Remaining tasks:\n" class="w-full text-sm font-mono border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500">
+                </div>
+                <div class="space-y-1">
+                    <label for="varRuleSuffixInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Add After (Suffix)</label>
+                    <input type="text" id="varRuleSuffixInput" placeholder="e.g.,  (please verify)" class="w-full text-sm font-mono border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500">
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" id="btnClearVarRule" class="text-xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 px-3 py-1.5 rounded-lg transition">Clear Rule</button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" data-close-modal="varRuleModal" class="text-xs font-semibold text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg">Cancel</button>
+                        <button type="submit" class="text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg shadow-sm">Save Rule</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -1373,6 +1425,27 @@
         function isProtectedVariable(varId) {
             if (!varId) return false;
             return PROTECTED_VARIABLE_IDS.has(String(varId));
+        }
+
+        function isDefaultUserProfile(profileId = state.activeProfileId) {
+            const p = state.profiles.find(item => item.id === profileId);
+            return Boolean(p && String(p.name || '').trim().toLowerCase() === 'default user');
+        }
+
+        function isDefaultUserLocked() {
+            return isDefaultUserProfile() && !isAdminUnlocked;
+        }
+
+        function updateDefaultUserLockUI() {
+            const locked = isDefaultUserLocked();
+            document.body.classList.toggle('default-user-locked', locked);
+            const badge = document.getElementById('defaultUserLockBadge');
+            if (badge) badge.classList.toggle('hidden', !locked);
+            if (locked && document.body.classList.contains('layout-edit-mode')) {
+                document.body.classList.remove('layout-edit-mode');
+                const lbl = document.getElementById('layoutEditLabel');
+                if (lbl) lbl.textContent = 'Edit Layout';
+            }
         }
 
         const CHARGE_NURSE_TEMPLATES = [
@@ -2079,6 +2152,12 @@
                     bold: Boolean(v.bold),
                     hidden: Boolean(v.hidden)
                 };
+                if (typeof v.prefix === 'string' && v.prefix.length > 0) {
+                    entry.prefix = v.prefix;
+                }
+                if (typeof v.suffix === 'string' && v.suffix.length > 0) {
+                    entry.suffix = v.suffix;
+                }
                 if (v.type === 'buttons') {
                     entry.type = 'buttons';
                     entry.options = Array.isArray(v.options) ? v.options.map(o => String(o)) : [];
@@ -2135,7 +2214,14 @@
                 const tokenLower = v.token.toLowerCase();
                 let val = rawVal;
                 if (rawVal) {
-                    if (tokenLower === 'person to call back' && !/^callback\s*:/i.test(rawVal)) {
+                    const hasCustomRule = Boolean(v.prefix || v.suffix);
+                    if (hasCustomRule) {
+                        const prefix = String(v.prefix || '').replace(/\\n/g, '\n');
+                        const suffix = String(v.suffix || '').replace(/\\n/g, '\n');
+                        const needsPrefix = prefix && !rawVal.toLowerCase().startsWith(prefix.trim().toLowerCase());
+                        const needsSuffix = suffix && !rawVal.toLowerCase().endsWith(suffix.trim().toLowerCase());
+                        val = `${needsPrefix ? prefix : ''}${rawVal}${needsSuffix ? suffix : ''}`;
+                    } else if (tokenLower === 'person to call back' && !/^callback\s*:/i.test(rawVal)) {
                         val = `Callback: ${rawVal}`;
                     } else if (tokenLower === 'cart #' && !/^cart\s*#\s*:/i.test(rawVal)) {
                         val = `Cart #: ${rawVal}`;
@@ -2431,6 +2517,7 @@
                 const activeUser = state.profiles.find(p => p.id === state.activeProfileId);
                 bannerName.textContent = activeUser ? activeUser.name : 'No User Selected';
             }
+            updateDefaultUserLockUI();
             renderRoleSwitcher();
         }
 
@@ -2722,6 +2809,7 @@
                             </label>
                             <div class="var-field-actions">
                                 <button type="button" tabindex="-1" class="clear-field-header-btn" data-clear-var="${escapeHtml(v.id)}" ${currentVal.length === 0 ? 'disabled' : ''} title="Clear typed text in this field">Clear</button>
+                                <button type="button" tabindex="-1" class="edit-buttons-var-btn ${(v.prefix || v.suffix) ? 'text-blue-700 bg-blue-50 border-blue-300' : ''}" data-edit-rule-var="${escapeHtml(v.id)}" title="Set auto prefix/suffix rule for this field">Rule</button>
                                 <button type="button" tabindex="-1" class="bold-var-btn ${boldBtnClass}" data-toggle-bold-var="${escapeHtml(v.id)}" title="Toggle bold text for this variable">B</button>
                                 <button type="button" tabindex="-1" class="move-var-btn" data-move-var-idx="${idx}" data-move-dir="-1" ${idx === 0 ? 'disabled' : ''} title="Move field left">◀</button>
                                 <button type="button" tabindex="-1" class="move-var-btn" data-move-var-idx="${idx}" data-move-dir="1" ${idx === state.variables.length - 1 ? 'disabled' : ''} title="Move field right">▶</button>
@@ -3370,6 +3458,7 @@
                 isAdminUnlocked = false;
                 if (state.historyScope === 'master') state.historyScope = 'user';
                 updateHistoryBadge();
+                updateDefaultUserLockUI();
             }
         }
 
@@ -3403,6 +3492,10 @@
         }
 
         function openTemplateModal(templateToEdit = null) {
+            if (isDefaultUserLocked()) {
+                showToast('This shared setup is locked. Switch to your own profile to edit.');
+                return;
+            }
             const form = document.getElementById('templateForm');
             form.reset();
             document.getElementById('quickNewCatRow').classList.add('hidden');
@@ -3451,6 +3544,7 @@
         }
 
         function moveVariable(idx, dir) {
+            if (isDefaultUserLocked()) return;
             const targetIdx = idx + dir;
             if (targetIdx < 0 || targetIdx >= state.variables.length) return;
             const [moved] = state.variables.splice(idx, 1);
@@ -3462,6 +3556,7 @@
         }
 
         function moveTemplate(idx, dir) {
+            if (isDefaultUserLocked()) return;
             const targetIdx = idx + dir;
             if (targetIdx < 0 || targetIdx >= state.templates.length) return;
             const [moved] = state.templates.splice(idx, 1);
@@ -3585,15 +3680,17 @@
                     return;
                 }
 
-                const boldBtn = e.target.closest('[data-toggle-bold-var]');
-                if (boldBtn) {
-                    const varId = boldBtn.dataset.toggleBoldVar;
+                const editRuleBtn = e.target.closest('[data-edit-rule-var]');
+                if (editRuleBtn) {
+                    const varId = editRuleBtn.dataset.editRuleVar;
                     const targetVar = state.variables.find(v => v.id === varId);
                     if (targetVar) {
-                        targetVar.bold = !targetVar.bold;
-                        saveAllState();
-                        renderVariableInputs();
-                        renderTemplates();
+                        document.getElementById('varRuleTargetId').value = targetVar.id;
+                        document.getElementById('varRuleModalTitle').textContent = `Rule: ${targetVar.label || targetVar.token}`;
+                        document.getElementById('varRulePrefixInput').value = targetVar.prefix || '';
+                        document.getElementById('varRuleSuffixInput').value = targetVar.suffix || '';
+                        openModal('varRuleModal');
+                        setTimeout(() => document.getElementById('varRulePrefixInput')?.focus(), 50);
                     }
                     return;
                 }
@@ -4182,32 +4279,45 @@
                 showToast('Push buttons updated');
             });
 
-            document.getElementById('templateForm').addEventListener('submit', (e) => {
+            document.getElementById('varRuleForm')?.addEventListener('submit', (e) => {
                 e.preventDefault();
-                const id = document.getElementById('tplId').value.trim();
-                const title = document.getElementById('tplTitle').value.trim();
-                const category = document.getElementById('tplCategory').value.trim();
-                const body = document.getElementById('tplBody').value.trim();
-                if (!title || !body) return;
-                if (category) addCategoryIfMissing(category);
-
-                if (id) {
-                    state.templates = state.templates.map(t => t.id === id ? { ...t, title, category, body } : t);
-                    showToast('Template updated');
-                } else {
-                    state.templates.unshift({ id: 'tpl_' + Date.now(), title, category, body });
-                    showToast('Template created');
-                }
+                const varId = document.getElementById('varRuleTargetId').value;
+                const targetVar = state.variables.find(v => v.id === varId);
+                if (!targetVar) return;
+                const prefix = document.getElementById('varRulePrefixInput').value;
+                const suffix = document.getElementById('varRuleSuffixInput').value;
+                if (prefix) targetVar.prefix = prefix;
+                else delete targetVar.prefix;
+                if (suffix) targetVar.suffix = suffix;
+                else delete targetVar.suffix;
                 saveAllState();
-                renderCategoryTabs();
+                renderVariableInputs();
                 renderTemplates();
-                closeModal('templateModal');
+                closeModal('varRuleModal');
+                showToast(`Saved rule for "${targetVar.label || targetVar.token}"`);
+            });
+
+            document.getElementById('btnClearVarRule')?.addEventListener('click', () => {
+                const varId = document.getElementById('varRuleTargetId').value;
+                const targetVar = state.variables.find(v => v.id === varId);
+                if (!targetVar) return;
+                delete targetVar.prefix;
+                delete targetVar.suffix;
+                saveAllState();
+                renderVariableInputs();
+                renderTemplates();
+                closeModal('varRuleModal');
+                showToast(`Cleared rule for "${targetVar.label || targetVar.token}"`);
             });
 
             document.getElementById('btnOpenNewTemplate').addEventListener('click', () => openTemplateModal(null));
             document.getElementById('btnEmptyCreate').addEventListener('click', () => openTemplateModal(null));
 
             document.getElementById('btnToggleLayoutEdit')?.addEventListener('click', () => {
+                if (isDefaultUserLocked()) {
+                    showToast('This shared setup is locked. Switch to your own profile to customize.');
+                    return;
+                }
                 const isEditing = document.body.classList.toggle('layout-edit-mode');
                 const btn = document.getElementById('btnToggleLayoutEdit');
                 const lbl = document.getElementById('layoutEditLabel');
@@ -4220,6 +4330,10 @@
             });
 
             document.getElementById('btnAddCustomVar').addEventListener('click', () => {
+                if (isDefaultUserLocked()) {
+                    showToast('This shared setup is locked. Switch to your own profile to add fields.');
+                    return;
+                }
                 document.getElementById('customVarForm').reset();
                 openModal('customVarModal');
                 setTimeout(() => document.getElementById('newVarName').focus(), 50);
@@ -4364,6 +4478,7 @@
                     isAdminUnlocked = false;
                     if (state.historyScope === 'master') state.historyScope = 'user';
                     updateHistoryBadge();
+                    updateDefaultUserLockUI();
                     renderProfilesManager();
                     showToast('Admin locked');
                 } else {
@@ -4734,6 +4849,7 @@
                 if (document.getElementById('adminUnlockInput').value === DEFAULT_ADMIN_PASSWORD) {
                     isAdminUnlocked = true;
                     closeModal('adminUnlockModal');
+                    updateDefaultUserLockUI();
                     if (typeof pendingAdminAction === 'function') {
                         const action = pendingAdminAction;
                         pendingAdminAction = null;
